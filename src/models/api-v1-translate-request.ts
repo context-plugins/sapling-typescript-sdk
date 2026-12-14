@@ -3,6 +3,10 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { formalitySchema, type Formality } from "./formality.js";
 
 export type ApiV1TranslateRequest = {
+  /**
+   * Optional register: "formal" (vous/Sie/usted) or "informal" (tu/du/tú). Omit for the model
+   * default.
+   */
   formality?: Formality;
   /**
    * Sapling API key. Required when no "Authorization: Bearer <key>" header is sent; when both are

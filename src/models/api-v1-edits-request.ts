@@ -36,6 +36,7 @@ export type ApiV1EditsRequest = {
   sessionId?: string;
   /** The text to process. Plain text or HTML (tags are handled server-side). */
   text: string;
+  /** English variety to enforce, e.g. "us-variety" or "gb-variety". Optional. */
   variety?: Variety;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;

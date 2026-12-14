@@ -1,21 +1,28 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { label2Schema, type Label2 } from "./label2.js";
-import { usageVariantQtdtqdSchema, type UsageVariantQtdtqd } from "./usage-variant-qtdtqd.js";
+import {
+  labelSaplingDetectionApiSchema,
+  type LabelSaplingDetectionApi,
+} from "./label-sapling-detection-api.js";
+import { usageSchema, type Usage } from "./usage.js";
 
 export type ApiV1ProfanityResponse = {
-  labels?: Label2[];
+  labels?: LabelSaplingDetectionApi[];
   toks?: string[];
-  usage?: UsageVariantQtdtqd;
+  /**
+   * Present only when the request sent return_usage: true. characters is the billable character
+   * count the request submitted; see the return_usage request field for the exact semantics.
+   */
+  usage?: Usage;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
 
 export const apiV1ProfanityResponseSchema: Schema<ApiV1ProfanityResponse> = s.object<ApiV1ProfanityResponse>(
   {
-    labels: s.optional(s.array(s.lazy(() => label2Schema))),
+    labels: s.optional(s.array(s.lazy(() => labelSaplingDetectionApiSchema))),
     toks: s.optional(s.array(s.string())),
-    usage: s.optional(s.lazy(() => usageVariantQtdtqdSchema)),
+    usage: s.optional(s.lazy(() => usageSchema)),
   },
   { additionalProperties: s.json() },
 );

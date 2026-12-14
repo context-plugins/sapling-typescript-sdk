@@ -15,7 +15,7 @@ Accessor: `client.files` · Source: `src/resources/files.ts` · 4 operations · 
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1IngestChunkHtmlResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Files.SaplingChunkHtmlError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Files.SaplingChunkHtmlRequest` (1):
 
@@ -28,8 +28,8 @@ Accessor: `client.files` · Source: `src/resources/files.ts` · 4 operations · 
 | `ApiV1IngestChunkHtmlRequest` | `apiV1IngestChunkHtmlRequestSchema` | `src/models/api-v1-ingest-chunk-html-request.ts` |
 | `ApiV1IngestChunkHtmlResponse` | `apiV1IngestChunkHtmlResponseSchema` | `src/models/api-v1-ingest-chunk-html-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
 
 ### saplingChunkText
 
@@ -40,7 +40,7 @@ Accessor: `client.files` · Source: `src/resources/files.ts` · 4 operations · 
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1IngestChunkTextResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Files.SaplingChunkTextError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Files.SaplingChunkTextRequest` (1):
 
@@ -53,8 +53,8 @@ Accessor: `client.files` · Source: `src/resources/files.ts` · 4 operations · 
 | `ApiV1IngestChunkTextRequest` | `apiV1IngestChunkTextRequestSchema` | `src/models/api-v1-ingest-chunk-text-request.ts` |
 | `ApiV1IngestChunkTextResponse` | `apiV1IngestChunkTextResponseSchema` | `src/models/api-v1-ingest-chunk-text-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
 
 ### saplingDocxToText
 
@@ -65,13 +65,13 @@ Accessor: `client.files` · Source: `src/resources/files.ts` · 4 operations · 
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1IngestDocxToTextResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Files.SaplingDocxToTextError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"apiV1FileExtract413Error1"` [400] `ApiV1FileExtract413Error1` · `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"apiV1FileExtract413Error12"` [413] `ApiV1FileExtract413Error1` · `"error3"` [429] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"apiV1IngestDocxToText400ErrorSaplingDocxToText"` [400] `ApiV1IngestDocxToText400ErrorSaplingDocxToText` · `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"apiV1IngestDocxToText413ErrorSaplingDocxToText"` [413] `ApiV1IngestDocxToText413ErrorSaplingDocxToText` · `"error3"` [429] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Files.SaplingDocxToTextRequest` (5):
 
 | Field | Channel | Wire | Type | Req | Default |
 | --- | --- | --- | --- | --- | --- |
-| `returnUsageQuery` | `query` | `return_usageQuery` | `boolean` | no | `false` |
+| `returnUsageQuery` | `query` | `return_usage` | `boolean` | no | `false` |
 | `key` | `query` | — | `string` | no | — |
 | `file` | `form` | — | `FileInput` | yes | — |
 | `jsonParams` | `form` | — | `FileInput` | no | — |
@@ -80,9 +80,10 @@ Accessor: `client.files` · Source: `src/resources/files.ts` · 4 operations · 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ApiV1IngestDocxToTextResponse` | `apiV1IngestDocxToTextResponseSchema` | `src/models/api-v1-ingest-docx-to-text-response.ts` |
-| `ApiV1FileExtract413Error1` | `apiV1FileExtract413Error1Schema` | `src/models/api-v1-file-extract413-error1.ts` |
+| `ApiV1IngestDocxToText400ErrorSaplingDocxToText` | `apiV1IngestDocxToText400ErrorSaplingDocxToTextSchema` | `src/models/api-v1-ingest-docx-to-text400-error-sapling-docx-to-text.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `ApiV1IngestDocxToText413ErrorSaplingDocxToText` | `apiV1IngestDocxToText413ErrorSaplingDocxToTextSchema` | `src/models/api-v1-ingest-docx-to-text413-error-sapling-docx-to-text.ts` |
 
 ### saplingPdfToText
 
@@ -93,13 +94,13 @@ Accessor: `client.files` · Source: `src/resources/files.ts` · 4 operations · 
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1IngestPdfToTextResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Files.SaplingPdfToTextError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"apiV1FileExtract413Error1"` [400] `ApiV1FileExtract413Error1` · `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"apiV1FileExtract413Error12"` [413] `ApiV1FileExtract413Error1` · `"error3"` [429] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"apiV1IngestPdfToText400ErrorSaplingPdfToText"` [400] `ApiV1IngestPdfToText400ErrorSaplingPdfToText` · `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"apiV1IngestPdfToText413ErrorSaplingPdfToText"` [413] `ApiV1IngestPdfToText413ErrorSaplingPdfToText` · `"error3"` [429] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Files.SaplingPdfToTextRequest` (5):
 
 | Field | Channel | Wire | Type | Req | Default |
 | --- | --- | --- | --- | --- | --- |
-| `returnUsageQuery` | `query` | `return_usageQuery` | `boolean` | no | `false` |
+| `returnUsageQuery` | `query` | `return_usage` | `boolean` | no | `false` |
 | `key` | `query` | — | `string` | no | — |
 | `file` | `form` | — | `FileInput` | yes | — |
 | `jsonParams` | `form` | — | `FileInput` | no | — |
@@ -108,7 +109,8 @@ Accessor: `client.files` · Source: `src/resources/files.ts` · 4 operations · 
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ApiV1IngestPdfToTextResponse` | `apiV1IngestPdfToTextResponseSchema` | `src/models/api-v1-ingest-pdf-to-text-response.ts` |
-| `ApiV1FileExtract413Error1` | `apiV1FileExtract413Error1Schema` | `src/models/api-v1-file-extract413-error1.ts` |
+| `ApiV1IngestPdfToText400ErrorSaplingPdfToText` | `apiV1IngestPdfToText400ErrorSaplingPdfToTextSchema` | `src/models/api-v1-ingest-pdf-to-text400-error-sapling-pdf-to-text.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `ApiV1IngestPdfToText413ErrorSaplingPdfToText` | `apiV1IngestPdfToText413ErrorSaplingPdfToTextSchema` | `src/models/api-v1-ingest-pdf-to-text413-error-sapling-pdf-to-text.ts` |
 

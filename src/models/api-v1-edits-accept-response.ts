@@ -1,11 +1,18 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { result1Schema, type Result1 } from "./result1.js";
-import { usageVariantQtdtqdSchema, type UsageVariantQtdtqd } from "./usage-variant-qtdtqd.js";
+import {
+  resultSaplingGenerationApiSchema,
+  type ResultSaplingGenerationApi,
+} from "./result-sapling-generation-api.js";
+import { usageSchema, type Usage } from "./usage.js";
 
 export type ApiV1EditsAcceptResponse = {
-  result?: Result1;
-  usage?: UsageVariantQtdtqd;
+  result?: ResultSaplingGenerationApi;
+  /**
+   * Present only when the request sent return_usage: true. characters is the billable character
+   * count the request submitted; see the return_usage request field for the exact semantics.
+   */
+  usage?: Usage;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -13,8 +20,8 @@ export type ApiV1EditsAcceptResponse = {
 export const apiV1EditsAcceptResponseSchema: Schema<ApiV1EditsAcceptResponse> =
   s.object<ApiV1EditsAcceptResponse>(
     {
-      result: s.optional(s.lazy(() => result1Schema)),
-      usage: s.optional(s.lazy(() => usageVariantQtdtqdSchema)),
+      result: s.optional(s.lazy(() => resultSaplingGenerationApiSchema)),
+      usage: s.optional(s.lazy(() => usageSchema)),
     },
     { additionalProperties: s.json() },
   );

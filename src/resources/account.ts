@@ -48,9 +48,9 @@ import {
   type ApiV1ReportingApiUserActivityResponse,
 } from "../models/api-v1-reporting-api-user-activity-response.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { payloadTooLarge1Schema, type PayloadTooLarge1 } from "../models/payload-too-large1.js";
-import { paymentRequired1Schema, type PaymentRequired1 } from "../models/payment-required1.js";
-import { rateLimited1Schema, type RateLimited1 } from "../models/rate-limited1.js";
+import { payloadTooLargeModelSchema, type PayloadTooLargeModel } from "../models/payload-too-large-model.js";
+import { paymentRequiredModelSchema, type PaymentRequiredModel } from "../models/payment-required-model.js";
+import { rateLimitedModelSchema, type RateLimitedModel } from "../models/rate-limited-model.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -68,7 +68,7 @@ export class Account {
   }
 
   /**
-   * sapling_account_status
+   * Check whether this API key can make billable calls
    *
    * @remarks
    * One-call self-diagnosis for the presented key: whether billable endpoints will serve it, and if
@@ -110,7 +110,7 @@ export class Account {
   }
 
   /**
-   * sapling_account_status_post
+   * Check whether this API key can make billable calls
    *
    * @remarks
    * POST form of GET /api/v1/account/status (sapling_account_status), for clients that credential
@@ -152,7 +152,7 @@ export class Account {
   }
 
   /**
-   * sapling_api_endpoint_usage
+   * API usage by endpoint over time
    *
    * @remarks
    * Characters per endpoint, bucketed by day, week or month. The body must be a non-empty JSON
@@ -194,7 +194,7 @@ export class Account {
   }
 
   /**
-   * sapling_api_quota_usage
+   * Quota and usage summary
    *
    * @remarks
    * Quota, characters used, and suggestion accept/ignore counts over a window of days. Send a JSON
@@ -232,7 +232,7 @@ export class Account {
   }
 
   /**
-   * sapling_api_usage
+   * API usage and cost report
    *
    * @remarks
    * Characters and cost over a window of days, broken down by API key, endpoint, day and month. The
@@ -274,7 +274,7 @@ export class Account {
   }
 
   /**
-   * sapling_api_user_activity
+   * Suggestion activity and active-user report
    *
    * @remarks
    * Edits shown, accepted and ignored, plus active-user counts (logged-in and anonymous), over a
@@ -328,14 +328,14 @@ export namespace Account {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingAccountStatusError> = [
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -348,14 +348,14 @@ export namespace Account {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingAccountStatusPostError> = [
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -368,18 +368,18 @@ export namespace Account {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error4", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingApiEndpointUsageError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -392,7 +392,7 @@ export namespace Account {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -400,7 +400,7 @@ export namespace Account {
     static readonly errors: ErrorDecoders<SaplingApiQuotaUsageError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -414,7 +414,7 @@ export namespace Account {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -422,7 +422,7 @@ export namespace Account {
     static readonly errors: ErrorDecoders<SaplingApiUsageError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -436,18 +436,18 @@ export namespace Account {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error4", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingApiUserActivityError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }

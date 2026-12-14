@@ -15,22 +15,22 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1AidetectResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Detection.SaplingAiDetectError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"rateLimited1"` [429] `RateLimited1` · `"error3"` [500] `Error` · `"error4"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error3"` [500] `Error` · `"error4"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Detection.SaplingAiDetectRequest` (1):
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `body` | `body` | `ApiV1AidetectRequestSaplingAiDetect` | yes |
+| `body` | `body` | `ApiV1AidetectRequestSaplingAiDetectOneOf` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ApiV1AidetectRequestSaplingAiDetect` | `apiV1AidetectRequestSaplingAiDetectSchema` | `src/models/unions/api-v1-aidetect-request-sapling-ai-detect.ts` |
+| `ApiV1AidetectRequestSaplingAiDetectOneOf` | `apiV1AidetectRequestSaplingAiDetectOneOfSchema` | `src/models/unions/api-v1-aidetect-request-sapling-ai-detect-one-of.ts` |
 | `ApiV1AidetectResponse` | `apiV1AidetectResponseSchema` | `src/models/api-v1-aidetect-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 
 ### saplingAiDetectUrl
 
@@ -41,7 +41,7 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1UrlAidetectResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Detection.SaplingAiDetectUrlError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"error3"` [422] `Error` · `"rateLimited1"` [429] `RateLimited1` · `"error4"` [500] `Error` · `"error5"` [502] `Error` · `"error6"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"error3"` [422] `Error` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error4"` [500] `Error` · `"error5"` [502] `Error` · `"error6"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Detection.SaplingAiDetectUrlRequest` (1):
 
@@ -54,9 +54,9 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 | `ApiV1UrlAidetectRequest` | `apiV1UrlAidetectRequestSchema` | `src/models/api-v1-url-aidetect-request.ts` |
 | `ApiV1UrlAidetectResponse` | `apiV1UrlAidetectResponseSchema` | `src/models/api-v1-url-aidetect-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 
 ### saplingAidetectDocx
 
@@ -67,13 +67,13 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1DocxAidetectResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Detection.SaplingAidetectDocxError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"apiV1FileExtract413Error1"` [400] `ApiV1FileExtract413Error1` · `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"apiV1FileExtract413Error12"` [413] `ApiV1FileExtract413Error1` · `"error3"` [429] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"apiV1DocxAidetect400ErrorSaplingAidetectDocx"` [400] `ApiV1DocxAidetect400ErrorSaplingAidetectDocx` · `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"apiV1DocxAidetect413ErrorSaplingAidetectDocx"` [413] `ApiV1DocxAidetect413ErrorSaplingAidetectDocx` · `"error3"` [429] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Detection.SaplingAidetectDocxRequest` (5):
 
 | Field | Channel | Wire | Type | Req | Default |
 | --- | --- | --- | --- | --- | --- |
-| `returnUsageQuery` | `query` | `return_usageQuery` | `boolean` | no | `false` |
+| `returnUsageQuery` | `query` | `return_usage` | `boolean` | no | `false` |
 | `key` | `query` | — | `string` | no | — |
 | `file` | `form` | — | `FileInput` | yes | — |
 | `jsonParams` | `form` | — | `FileInput` | no | — |
@@ -82,9 +82,10 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ApiV1DocxAidetectResponse` | `apiV1DocxAidetectResponseSchema` | `src/models/api-v1-docx-aidetect-response.ts` |
-| `ApiV1FileExtract413Error1` | `apiV1FileExtract413Error1Schema` | `src/models/api-v1-file-extract413-error1.ts` |
+| `ApiV1DocxAidetect400ErrorSaplingAidetectDocx` | `apiV1DocxAidetect400ErrorSaplingAidetectDocxSchema` | `src/models/api-v1-docx-aidetect400-error-sapling-aidetect-docx.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `ApiV1DocxAidetect413ErrorSaplingAidetectDocx` | `apiV1DocxAidetect413ErrorSaplingAidetectDocxSchema` | `src/models/api-v1-docx-aidetect413-error-sapling-aidetect-docx.ts` |
 
 ### saplingAidetectFile
 
@@ -95,13 +96,13 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1FileAidetectResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Detection.SaplingAidetectFileError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"apiV1FileExtract413Error1"` [400] `ApiV1FileExtract413Error1` · `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"apiV1FileExtract413Error12"` [413] `ApiV1FileExtract413Error1` · `"error3"` [429] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"apiV1FileAidetect400ErrorSaplingAidetectFile"` [400] `ApiV1FileAidetect400ErrorSaplingAidetectFile` · `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"apiV1FileAidetect413ErrorSaplingAidetectFile"` [413] `ApiV1FileAidetect413ErrorSaplingAidetectFile` · `"error3"` [429] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Detection.SaplingAidetectFileRequest` (5):
 
 | Field | Channel | Wire | Type | Req | Default |
 | --- | --- | --- | --- | --- | --- |
-| `returnUsageQuery` | `query` | `return_usageQuery` | `boolean` | no | `false` |
+| `returnUsageQuery` | `query` | `return_usage` | `boolean` | no | `false` |
 | `key` | `query` | — | `string` | no | — |
 | `file` | `form` | — | `FileInput` | yes | — |
 | `jsonParams` | `form` | — | `FileInput` | no | — |
@@ -110,9 +111,10 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ApiV1FileAidetectResponse` | `apiV1FileAidetectResponseSchema` | `src/models/api-v1-file-aidetect-response.ts` |
-| `ApiV1FileExtract413Error1` | `apiV1FileExtract413Error1Schema` | `src/models/api-v1-file-extract413-error1.ts` |
+| `ApiV1FileAidetect400ErrorSaplingAidetectFile` | `apiV1FileAidetect400ErrorSaplingAidetectFileSchema` | `src/models/api-v1-file-aidetect400-error-sapling-aidetect-file.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `ApiV1FileAidetect413ErrorSaplingAidetectFile` | `apiV1FileAidetect413ErrorSaplingAidetectFileSchema` | `src/models/api-v1-file-aidetect413-error-sapling-aidetect-file.ts` |
 
 ### saplingAidetectPdf
 
@@ -123,13 +125,13 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1PdfAidetectResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Detection.SaplingAidetectPdfError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"apiV1FileExtract413Error1"` [400] `ApiV1FileExtract413Error1` · `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"apiV1FileExtract413Error12"` [413] `ApiV1FileExtract413Error1` · `"error3"` [429] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"apiV1PdfAidetect400ErrorSaplingAidetectPdf"` [400] `ApiV1PdfAidetect400ErrorSaplingAidetectPdf` · `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"apiV1PdfAidetect413ErrorSaplingAidetectPdf"` [413] `ApiV1PdfAidetect413ErrorSaplingAidetectPdf` · `"error3"` [429] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Detection.SaplingAidetectPdfRequest` (5):
 
 | Field | Channel | Wire | Type | Req | Default |
 | --- | --- | --- | --- | --- | --- |
-| `returnUsageQuery` | `query` | `return_usageQuery` | `boolean` | no | `false` |
+| `returnUsageQuery` | `query` | `return_usage` | `boolean` | no | `false` |
 | `key` | `query` | — | `string` | no | — |
 | `file` | `form` | — | `FileInput` | yes | — |
 | `jsonParams` | `form` | — | `FileInput` | no | — |
@@ -138,45 +140,46 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ApiV1PdfAidetectResponse` | `apiV1PdfAidetectResponseSchema` | `src/models/api-v1-pdf-aidetect-response.ts` |
-| `ApiV1FileExtract413Error1` | `apiV1FileExtract413Error1Schema` | `src/models/api-v1-file-extract413-error1.ts` |
+| `ApiV1PdfAidetect400ErrorSaplingAidetectPdf` | `apiV1PdfAidetect400ErrorSaplingAidetectPdfSchema` | `src/models/api-v1-pdf-aidetect400-error-sapling-aidetect-pdf.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `ApiV1PdfAidetect413ErrorSaplingAidetectPdf` | `apiV1PdfAidetect413ErrorSaplingAidetectPdfSchema` | `src/models/api-v1-pdf-aidetect413-error-sapling-aidetect-pdf.ts` |
 
 ### saplingDetectLanguage
 
-- **Signature**: `saplingDetectLanguage(request: Detection.SaplingDetectLanguageRequest, options?: RequestOptions): ApiPromise<ApiV1ClassifyResponse, Detection.SaplingDetectLanguageError>`
+- **Signature**: `saplingDetectLanguage(request: Detection.SaplingDetectLanguageRequest, options?: RequestOptions): ApiPromise<ApiV1LangdetectResponse, Detection.SaplingDetectLanguageError>`
 - **Wire**: `POST /api/v1/langdetect`
 - **Auth**: any of `bearerAuth`, `oauth2`, or anonymous — the first one configured is sent, otherwise nothing
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `ApiV1ClassifyResponse`
+- **Returns**: `ApiV1LangdetectResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Detection.SaplingDetectLanguageError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"rateLimited1"` [429] `RateLimited1` · `"error3"` [500] `Error` · `"error4"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error3"` [500] `Error` · `"error4"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Detection.SaplingDetectLanguageRequest` (1):
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `body` | `body` | `ApiV1LangdetectRequestSaplingDetectLanguage` | yes |
+| `body` | `body` | `ApiV1LangdetectRequestSaplingDetectLanguageOneOf` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ApiV1LangdetectRequestSaplingDetectLanguage` | `apiV1LangdetectRequestSaplingDetectLanguageSchema` | `src/models/unions/api-v1-langdetect-request-sapling-detect-language.ts` |
-| `ApiV1ClassifyResponse` | `apiV1ClassifyResponseSchema` | `src/models/api-v1-classify-response.ts` |
+| `ApiV1LangdetectRequestSaplingDetectLanguageOneOf` | `apiV1LangdetectRequestSaplingDetectLanguageOneOfSchema` | `src/models/unions/api-v1-langdetect-request-sapling-detect-language-one-of.ts` |
+| `ApiV1LangdetectResponse` | `apiV1LangdetectResponseSchema` | `src/models/api-v1-langdetect-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 
 ### saplingDetectPii
 
-- **Signature**: `saplingDetectPii(request: Detection.SaplingDetectPiiRequest, options?: RequestOptions): ApiPromise<ApiV1SentimentResponse, Detection.SaplingDetectPiiError>`
+- **Signature**: `saplingDetectPii(request: Detection.SaplingDetectPiiRequest, options?: RequestOptions): ApiPromise<ApiV1PiiResponse, Detection.SaplingDetectPiiError>`
 - **Wire**: `POST /api/v1/pii`
 - **Auth**: any of `bearerAuth`, `oauth2`, or anonymous — the first one configured is sent, otherwise nothing
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `ApiV1SentimentResponse`
+- **Returns**: `ApiV1PiiResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Detection.SaplingDetectPiiError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"rateLimited1"` [429] `RateLimited1` · `"error3"` [500] `Error` · `"error4"` [502] `Error` · `"error5"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error3"` [500] `Error` · `"error4"` [502] `Error` · `"error5"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Detection.SaplingDetectPiiRequest` (1):
 
@@ -187,37 +190,37 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ApiV1PiiRequest` | `apiV1PiiRequestSchema` | `src/models/api-v1-pii-request.ts` |
-| `ApiV1SentimentResponse` | `apiV1SentimentResponseSchema` | `src/models/api-v1-sentiment-response.ts` |
+| `ApiV1PiiResponse` | `apiV1PiiResponseSchema` | `src/models/api-v1-pii-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 
 ### saplingNer
 
-- **Signature**: `saplingNer(request: Detection.SaplingNerRequest, options?: RequestOptions): ApiPromise<ApiV1ClassifyResponse, Detection.SaplingNerError>`
+- **Signature**: `saplingNer(request: Detection.SaplingNerRequest, options?: RequestOptions): ApiPromise<ApiV1NerResponse, Detection.SaplingNerError>`
 - **Wire**: `POST /api/v1/ner`
 - **Auth**: any of `bearerAuth`, `oauth2`, or anonymous — the first one configured is sent, otherwise nothing
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `ApiV1ClassifyResponse`
+- **Returns**: `ApiV1NerResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Detection.SaplingNerError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"rateLimited1"` [429] `RateLimited1` · `"error3"` [500] `Error` · `"error4"` [502] `Error` · `"error5"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error3"` [500] `Error` · `"error4"` [502] `Error` · `"error5"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Detection.SaplingNerRequest` (1):
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `body` | `body` | `ApiV1NerRequestSaplingNer` | yes |
+| `body` | `body` | `ApiV1NerRequestSaplingNerOneOf` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ApiV1NerRequestSaplingNer` | `apiV1NerRequestSaplingNerSchema` | `src/models/unions/api-v1-ner-request-sapling-ner.ts` |
-| `ApiV1ClassifyResponse` | `apiV1ClassifyResponseSchema` | `src/models/api-v1-classify-response.ts` |
+| `ApiV1NerRequestSaplingNerOneOf` | `apiV1NerRequestSaplingNerOneOfSchema` | `src/models/unions/api-v1-ner-request-sapling-ner-one-of.ts` |
+| `ApiV1NerResponse` | `apiV1NerResponseSchema` | `src/models/api-v1-ner-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 
 ### saplingProfanity
 
@@ -228,45 +231,45 @@ Accessor: `client.detection` · Source: `src/resources/detection.ts` · 10 opera
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1ProfanityResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Detection.SaplingProfanityError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"rateLimited1"` [429] `RateLimited1` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Detection.SaplingProfanityRequest` (1):
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `body` | `body` | `ApiV1SentimentRequest` | yes |
+| `body` | `body` | `ApiV1ProfanityRequest` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ApiV1SentimentRequest` | `apiV1SentimentRequestSchema` | `src/models/api-v1-sentiment-request.ts` |
+| `ApiV1ProfanityRequest` | `apiV1ProfanityRequestSchema` | `src/models/api-v1-profanity-request.ts` |
 | `ApiV1ProfanityResponse` | `apiV1ProfanityResponseSchema` | `src/models/api-v1-profanity-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 
 ### saplingSafety
 
-- **Signature**: `saplingSafety(request: Detection.SaplingSafetyRequest, options?: RequestOptions): ApiPromise<ApiV1ClassifyResponse, Detection.SaplingSafetyError>`
+- **Signature**: `saplingSafety(request: Detection.SaplingSafetyRequest, options?: RequestOptions): ApiPromise<ApiV1SafetyResponse, Detection.SaplingSafetyError>`
 - **Wire**: `POST /api/v1/safety`
 - **Auth**: any of `bearerAuth`, `oauth2`, or anonymous — the first one configured is sent, otherwise nothing
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `ApiV1ClassifyResponse`
+- **Returns**: `ApiV1SafetyResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Detection.SaplingSafetyError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"rateLimited1"` [429] `RateLimited1` · `"error3"` [500] `Error` · `"error4"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error3"` [500] `Error` · `"error4"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Detection.SaplingSafetyRequest` (1):
 
 | Field | Channel | Type | Req |
 | --- | --- | --- | --- |
-| `body` | `body` | `ApiV1SafetyRequestSaplingSafety` | yes |
+| `body` | `body` | `ApiV1SafetyRequestSaplingSafetyOneOf` | yes |
 
 | Type | Schema value | Source |
 | --- | --- | --- |
-| `ApiV1SafetyRequestSaplingSafety` | `apiV1SafetyRequestSaplingSafetySchema` | `src/models/unions/api-v1-safety-request-sapling-safety.ts` |
-| `ApiV1ClassifyResponse` | `apiV1ClassifyResponseSchema` | `src/models/api-v1-classify-response.ts` |
+| `ApiV1SafetyRequestSaplingSafetyOneOf` | `apiV1SafetyRequestSaplingSafetyOneOfSchema` | `src/models/unions/api-v1-safety-request-sapling-safety-one-of.ts` |
+| `ApiV1SafetyResponse` | `apiV1SafetyResponseSchema` | `src/models/api-v1-safety-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 

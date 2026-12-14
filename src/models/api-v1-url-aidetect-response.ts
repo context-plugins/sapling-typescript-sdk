@@ -2,10 +2,10 @@ import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { lowConfidenceReasonSchema, type LowConfidenceReason } from "./low-confidence-reason.js";
 import { reportSkipReasonSchema, type ReportSkipReason } from "./report-skip-reason.js";
-import { reportVariantKsczcaSchema, type ReportVariantKsczca } from "./report-variant-ksczca.js";
+import { reportSchema, type Report } from "./report.js";
 import { segmentSchema, type Segment } from "./segment.js";
 import { sourceSchema, type Source } from "./source.js";
-import { usageVariantQtdtqdSchema, type UsageVariantQtdtqd } from "./usage-variant-qtdtqd.js";
+import { usageSchema, type Usage } from "./usage.js";
 import { verdictSchema, type Verdict } from "./verdict.js";
 
 export type ApiV1UrlAidetectResponse = {
@@ -16,7 +16,13 @@ export type ApiV1UrlAidetectResponse = {
   lowConfidence?: boolean;
   /** short_text: under 500 characters. list_format: mostly bullet or numbered lines. */
   lowConfidenceReasons?: LowConfidenceReason[];
-  report?: ReportVariantKsczca;
+  /** The shareable report for this result (create_report: true), or null when none was made. */
+  report?: Report;
+  /**
+   * Why report is null: nonpersist (team keeps no data), disabled (AI detector history off),
+   * text_not_retained (history keeps no text), unconfirmed_email, quota (history full), unscorable,
+   * error.
+   */
   reportSkipReason?: ReportSkipReason;
   score?: number;
   /**
@@ -27,7 +33,16 @@ export type ApiV1UrlAidetectResponse = {
   sentenceScores?: Record<string, unknown>[];
   source?: Source;
   text?: string;
-  usage?: UsageVariantQtdtqd;
+  /**
+   * Present only when the request sent return_usage: true. characters is the billable character
+   * count the request submitted; see the return_usage request field for the exact semantics.
+   */
+  usage?: Usage;
+  /**
+   * Plain-language summary: mixed when part of the text scores as AI (ai_fraction >= 0.2) or the
+   * overall score is >= 0.5 with less than 80% of the text scoring as AI. Absent if the text could
+   * not be scored.
+   */
   verdict?: Verdict;
   version?: string;
   /** Properties the service sent or accepts beyond those declared. */
@@ -40,14 +55,14 @@ export const apiV1UrlAidetectResponseSchema: Schema<ApiV1UrlAidetectResponse> =
       aiFraction: s.optional(s.float64()),
       lowConfidence: s.optional(s.boolean()),
       lowConfidenceReasons: s.optional(s.array(s.lazy(() => lowConfidenceReasonSchema))),
-      report: s.optional(s.lazy(() => reportVariantKsczcaSchema)),
+      report: s.optional(s.lazy(() => reportSchema)),
       reportSkipReason: s.optional(s.lazy(() => reportSkipReasonSchema)),
       score: s.optional(s.float64()),
       segments: s.optional(s.array(s.lazy(() => segmentSchema))),
       sentenceScores: s.optional(s.array(s.record(s.string(), s.unknown()))),
       source: s.optional(s.lazy(() => sourceSchema)),
       text: s.optional(s.string()),
-      usage: s.optional(s.lazy(() => usageVariantQtdtqdSchema)),
+      usage: s.optional(s.lazy(() => usageSchema)),
       verdict: s.optional(s.lazy(() => verdictSchema)),
       version: s.optional(s.string()),
       _keysMap: {

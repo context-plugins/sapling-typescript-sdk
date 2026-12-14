@@ -3,7 +3,7 @@ import type { JsonValue, Schema } from "../core/validation/schema.js";
 import { lowConfidenceReasonSchema, type LowConfidenceReason } from "./low-confidence-reason.js";
 import { segmentSchema, type Segment } from "./segment.js";
 import { sentenceScoreSchema, type SentenceScore } from "./sentence-score.js";
-import { usageVariantQtdtqdSchema, type UsageVariantQtdtqd } from "./usage-variant-qtdtqd.js";
+import { usageSchema, type Usage } from "./usage.js";
 import { verdictSchema, type Verdict } from "./verdict.js";
 
 export type ApiV1PdfAidetectResponse = {
@@ -27,7 +27,16 @@ export type ApiV1PdfAidetectResponse = {
   segments?: Segment[];
   sentenceScores?: SentenceScore[];
   text?: string;
-  usage?: UsageVariantQtdtqd;
+  /**
+   * Present only when the request sent return_usage: true. characters is the billable character
+   * count the request submitted; see the return_usage request field for the exact semantics.
+   */
+  usage?: Usage;
+  /**
+   * Plain-language summary: mixed when part of the text scores as AI (ai_fraction >= 0.2) or the
+   * overall score is >= 0.5 with less than 80% of the text scoring as AI. Absent if the text could
+   * not be scored.
+   */
   verdict?: Verdict;
   version?: string;
   /** Properties the service sent or accepts beyond those declared. */
@@ -45,7 +54,7 @@ export const apiV1PdfAidetectResponseSchema: Schema<ApiV1PdfAidetectResponse> =
       segments: s.optional(s.array(s.lazy(() => segmentSchema))),
       sentenceScores: s.optional(s.array(s.lazy(() => sentenceScoreSchema))),
       text: s.optional(s.string()),
-      usage: s.optional(s.lazy(() => usageVariantQtdtqdSchema)),
+      usage: s.optional(s.lazy(() => usageSchema)),
       verdict: s.optional(s.lazy(() => verdictSchema)),
       version: s.optional(s.string()),
       _keysMap: {

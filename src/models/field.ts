@@ -7,6 +7,7 @@ export type Field = {
   name: string;
   /** Hint that the field should be present; it is still reported missing rather than guessed. */
   required?: boolean;
+  /** Value type (default string). "date" is returned as YYYY-MM-DD; "list" is a list of strings. */
   type?: Type;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;

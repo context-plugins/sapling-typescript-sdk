@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { type1Schema, type Type1 } from "./type1.js";
+import { typeSaplingDetectionApiSchema, type TypeSaplingDetectionApi } from "./type-sapling-detection-api.js";
 
 export type ApiV1NerRequest = {
   /**
@@ -33,7 +33,7 @@ export type ApiV1NerRequest = {
    */
   texts?: string[];
   /** Entity types to recognize. Default: all of them. */
-  types?: Type1[];
+  types?: TypeSaplingDetectionApi[];
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -43,7 +43,7 @@ const apiV1NerRequestProperties: s.Shape<ApiV1NerRequest> = {
   returnUsage: s.defaulted(s.boolean(), false),
   text: s.string(),
   texts: s.optional(s.array(s.string())),
-  types: s.optional(s.array(s.lazy(() => type1Schema))),
+  types: s.optional(s.array(s.lazy(() => typeSaplingDetectionApiSchema))),
   _keysMap: {
     returnUsage: "return_usage",
   },
@@ -62,7 +62,7 @@ export const apiV1NerRequestSchema: Schema<ApiV1NerRequest> = s.lazySchema(() =>
       texts: s.optional(
         s.array(s.string().check(s.minLength(1), s.maxLength(10000))).check(s.minLength(1), s.maxLength(10)),
       ),
-      types: s.optional(s.array(s.lazy(() => type1Schema)).check(s.minLength(1))),
+      types: s.optional(s.array(s.lazy(() => typeSaplingDetectionApiSchema)).check(s.minLength(1))),
     },
     { additionalProperties: s.json() },
   ),

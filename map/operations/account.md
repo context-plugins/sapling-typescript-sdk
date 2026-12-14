@@ -14,7 +14,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ApiV1AccountStatusResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Account.SaplingAccountStatusError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [401] `Error` · `"error2"` [403] `Error` · `"rateLimited1"` [429] `RateLimited1` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [401] `Error` · `"error2"` [403] `Error` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Account.SaplingAccountStatusRequest` (1):
 
@@ -26,7 +26,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 | --- | --- | --- |
 | `ApiV1AccountStatusResponse` | `apiV1AccountStatusResponseSchema` | `src/models/api-v1-account-status-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 
 ### saplingAccountStatusPost
 
@@ -37,7 +37,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1AccountStatusResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Account.SaplingAccountStatusPostError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [401] `Error` · `"error2"` [403] `Error` · `"rateLimited1"` [429] `RateLimited1` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [401] `Error` · `"error2"` [403] `Error` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Account.SaplingAccountStatusPostRequest` (1):
 
@@ -50,7 +50,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 | `ApiV1AccountStatusRequest` | `apiV1AccountStatusRequestSchema` | `src/models/api-v1-account-status-request.ts` |
 | `ApiV1AccountStatusResponse` | `apiV1AccountStatusResponseSchema` | `src/models/api-v1-account-status-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 
 ### saplingApiEndpointUsage
 
@@ -61,7 +61,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1ReportingApiEndpointUsageResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Account.SaplingApiEndpointUsageError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Account.SaplingApiEndpointUsageRequest` (1):
 
@@ -74,8 +74,8 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 | `ApiV1ReportingApiEndpointUsageRequest` | `apiV1ReportingApiEndpointUsageRequestSchema` | `src/models/api-v1-reporting-api-endpoint-usage-request.ts` |
 | `ApiV1ReportingApiEndpointUsageResponse` | `apiV1ReportingApiEndpointUsageResponseSchema` | `src/models/api-v1-reporting-api-endpoint-usage-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
 
 ### saplingApiQuotaUsage
 
@@ -86,7 +86,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1ReportingApiQuotaUsageResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Account.SaplingApiQuotaUsageError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Account.SaplingApiQuotaUsageRequest` (1):
 
@@ -99,7 +99,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 | `ApiV1ReportingApiQuotaUsageRequest` | `apiV1ReportingApiQuotaUsageRequestSchema` | `src/models/api-v1-reporting-api-quota-usage-request.ts` |
 | `ApiV1ReportingApiQuotaUsageResponse` | `apiV1ReportingApiQuotaUsageResponseSchema` | `src/models/api-v1-reporting-api-quota-usage-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
 
 ### saplingApiUsage
 
@@ -110,7 +110,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1ReportingApiUsageResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Account.SaplingApiUsageError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Account.SaplingApiUsageRequest` (1):
 
@@ -123,7 +123,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 | `ApiV1ReportingApiUsageRequest` | `apiV1ReportingApiUsageRequestSchema` | `src/models/api-v1-reporting-api-usage-request.ts` |
 | `ApiV1ReportingApiUsageResponse` | `apiV1ReportingApiUsageResponseSchema` | `src/models/api-v1-reporting-api-usage-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
 
 ### saplingApiUserActivity
 
@@ -134,7 +134,7 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1ReportingApiUserActivityResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Account.SaplingApiUserActivityError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Account.SaplingApiUserActivityRequest` (1):
 
@@ -147,6 +147,6 @@ Accessor: `client.account` · Source: `src/resources/account.ts` · 6 operations
 | `ApiV1ReportingApiUserActivityRequest` | `apiV1ReportingApiUserActivityRequestSchema` | `src/models/api-v1-reporting-api-user-activity-request.ts` |
 | `ApiV1ReportingApiUserActivityResponse` | `apiV1ReportingApiUserActivityResponseSchema` | `src/models/api-v1-reporting-api-user-activity-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
 

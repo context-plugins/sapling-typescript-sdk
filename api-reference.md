@@ -596,7 +596,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1ClassifyRequestSaplingClassify](src/models/unions/api-v1-classify-request-sapling-classify.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1ClassifyRequestSaplingClassifyOneOf](src/models/unions/api-v1-classify-request-sapling-classify-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -627,7 +627,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingDeleteStyleRuleset(request: Analysis.SaplingDeleteStyleRulesetRequest, options?: RequestOptions): ApiPromise&lt;ApiV1StyleguideRulesetsResponse, Analysis.SaplingDeleteStyleRulesetError&gt;</code></summary>
+<summary><code>saplingDeleteStyleRuleset(request?: Analysis.SaplingDeleteStyleRulesetRequest, options?: RequestOptions): ApiPromise&lt;ApiV1StyleguideRulesetsResponse, Analysis.SaplingDeleteStyleRulesetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -649,9 +649,7 @@ Delete a saved rule set by name. The name may be sent as a query parameter or as
 
 ```ts
 try {
-  const response = await client.analysis.saplingDeleteStyleRuleset({
-    contentType: ContentType.ApplicationJson,
-  });
+  const response = await client.analysis.saplingDeleteStyleRuleset();
   // TODO: Handle 'response' of type ApiV1StyleguideRulesetsResponse
 } catch (err) {
   // TODO: Handle 'err' of type Analysis.SaplingDeleteStyleRulesetError, discriminated with 'err.payload.kind'
@@ -667,9 +665,7 @@ try {
 <dd>
 
 ```ts
-const result = await client.analysis
-  .saplingDeleteStyleRuleset({ contentType: ContentType.ApplicationJson })
-  .asApiResult();
+const result = await client.analysis.saplingDeleteStyleRuleset().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
   // TODO: Use 'result.value' of type ApiV1StyleguideRulesetsResponse
@@ -690,7 +686,7 @@ if (result.ok) {
 | --- | --- | --- |
 | <code>name?</code> | <code>string</code> | Rule set name (alternatively in the body). |
 | <code>key?</code> | <code>string</code> | Sapling API key, as an alternative to the "Authorization: Bearer <key>" header. |
-| <code>contentType</code> | <code>[ContentType](src/models/content-type.ts)</code> | - |
+| <code>body?</code> | <code>[ApiV1StyleguideRulesetsRequest](src/models/api-v1-styleguide-rulesets-request.ts)</code> | - |
 
 </dd>
 </dl>
@@ -778,7 +774,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1ExtractRequestSaplingExtract](src/models/unions/api-v1-extract-request-sapling-extract.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1ExtractRequestSaplingExtractOneOf](src/models/unions/api-v1-extract-request-sapling-extract-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -965,7 +961,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1InclusiveRequestSaplingInclusive](src/models/unions/api-v1-inclusive-request-sapling-inclusive.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1InclusiveRequestSaplingInclusiveOneOf](src/models/unions/api-v1-inclusive-request-sapling-inclusive-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -996,7 +992,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingListStyleRulesets(request?: Analysis.SaplingListStyleRulesetsRequest, options?: RequestOptions): ApiPromise&lt;ApiV1StyleguideRulesetsResponse1, Analysis.SaplingListStyleRulesetsError&gt;</code></summary>
+<summary><code>saplingListStyleRulesets(request?: Analysis.SaplingListStyleRulesetsRequest, options?: RequestOptions): ApiPromise&lt;ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets, Analysis.SaplingListStyleRulesetsError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1019,7 +1015,7 @@ Rule sets saved for this account (or the key's team), usable by name via the `ru
 ```ts
 try {
   const response = await client.analysis.saplingListStyleRulesets();
-  // TODO: Handle 'response' of type ApiV1StyleguideRulesetsResponse1
+  // TODO: Handle 'response' of type ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets
 } catch (err) {
   // TODO: Handle 'err' of type Analysis.SaplingListStyleRulesetsError, discriminated with 'err.payload.kind'
 }
@@ -1037,7 +1033,7 @@ try {
 const result = await client.analysis.saplingListStyleRulesets().asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1StyleguideRulesetsResponse1
+  // TODO: Use 'result.value' of type ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1065,12 +1061,12 @@ if (result.ok) {
 
 **Direct**: `await client.analysis.saplingListStyleRulesets(request)`
 
-- **OnSuccess**: <code>[ApiV1StyleguideRulesetsResponse1](src/models/api-v1-styleguide-rulesets-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets](src/models/api-v1-styleguide-rulesets-response-sapling-list-style-rulesets.ts)</code>
 - **OnError**: throws <code>[Analysis.SaplingListStyleRulesetsError](src/resources/analysis.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.analysis.saplingListStyleRulesets(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1StyleguideRulesetsResponse1, Analysis.SaplingListStyleRulesetsError&gt;</code>, with `result.value` of type <code>[ApiV1StyleguideRulesetsResponse1](src/models/api-v1-styleguide-rulesets-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets, Analysis.SaplingListStyleRulesetsError&gt;</code>, with `result.value` of type <code>[ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets](src/models/api-v1-styleguide-rulesets-response-sapling-list-style-rulesets.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1141,7 +1137,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1QualityRequestSaplingQuality](src/models/unions/api-v1-quality-request-sapling-quality.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1QualityRequestSaplingQualityOneOf](src/models/unions/api-v1-quality-request-sapling-quality-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -1264,7 +1260,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingSaveStyleRuleset(request: Analysis.SaplingSaveStyleRulesetRequest, options?: RequestOptions): ApiPromise&lt;ApiV1StyleguideRulesetsResponse2, Analysis.SaplingSaveStyleRulesetError&gt;</code></summary>
+<summary><code>saplingSaveStyleRuleset(request: Analysis.SaplingSaveStyleRulesetRequest, options?: RequestOptions): ApiPromise&lt;ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset, Analysis.SaplingSaveStyleRulesetError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -1289,7 +1285,7 @@ try {
   const response = await client.analysis.saplingSaveStyleRuleset({
     body: { name: "some example string", rules: ["some example string"] },
   });
-  // TODO: Handle 'response' of type ApiV1StyleguideRulesetsResponse2
+  // TODO: Handle 'response' of type ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset
 } catch (err) {
   // TODO: Handle 'err' of type Analysis.SaplingSaveStyleRulesetError, discriminated with 'err.payload.kind'
 }
@@ -1309,7 +1305,7 @@ const result = await client.analysis
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1StyleguideRulesetsResponse2
+  // TODO: Use 'result.value' of type ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -1325,7 +1321,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1StyleguideRulesetsRequest1](src/models/api-v1-styleguide-rulesets-request1.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset](src/models/api-v1-styleguide-rulesets-request-sapling-save-style-ruleset.ts)</code> | - |
 
 </dd>
 </dl>
@@ -1337,12 +1333,12 @@ if (result.ok) {
 
 **Direct**: `await client.analysis.saplingSaveStyleRuleset(request)`
 
-- **OnSuccess**: <code>[ApiV1StyleguideRulesetsResponse2](src/models/api-v1-styleguide-rulesets-response2.ts)</code>
+- **OnSuccess**: <code>[ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset](src/models/api-v1-styleguide-rulesets-response-sapling-save-style-ruleset.ts)</code>
 - **OnError**: throws <code>[Analysis.SaplingSaveStyleRulesetError](src/resources/analysis.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.analysis.saplingSaveStyleRuleset(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1StyleguideRulesetsResponse2, Analysis.SaplingSaveStyleRulesetError&gt;</code>, with `result.value` of type <code>[ApiV1StyleguideRulesetsResponse2](src/models/api-v1-styleguide-rulesets-response2.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset, Analysis.SaplingSaveStyleRulesetError&gt;</code>, with `result.value` of type <code>[ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset](src/models/api-v1-styleguide-rulesets-response-sapling-save-style-ruleset.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -1685,7 +1681,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1StyleguideRequestSaplingStyleguide](src/models/unions/api-v1-styleguide-request-sapling-styleguide.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1StyleguideRequestSaplingStyleguideOneOf](src/models/unions/api-v1-styleguide-request-sapling-styleguide-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -1867,7 +1863,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1AidetectRequestSaplingAiDetect](src/models/unions/api-v1-aidetect-request-sapling-ai-detect.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1AidetectRequestSaplingAiDetectOneOf](src/models/unions/api-v1-aidetect-request-sapling-ai-detect-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -2264,7 +2260,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingDetectLanguage(request: Detection.SaplingDetectLanguageRequest, options?: RequestOptions): ApiPromise&lt;ApiV1ClassifyResponse, Detection.SaplingDetectLanguageError&gt;</code></summary>
+<summary><code>saplingDetectLanguage(request: Detection.SaplingDetectLanguageRequest, options?: RequestOptions): ApiPromise&lt;ApiV1LangdetectResponse, Detection.SaplingDetectLanguageError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2287,7 +2283,7 @@ Detect the language a text is written in. Returns an ISO 639-1 code, a confidenc
 ```ts
 try {
   const response = await client.detection.saplingDetectLanguage({ body: { text: "some example string" } });
-  // TODO: Handle 'response' of type ApiV1ClassifyResponse
+  // TODO: Handle 'response' of type ApiV1LangdetectResponse
 } catch (err) {
   // TODO: Handle 'err' of type Detection.SaplingDetectLanguageError, discriminated with 'err.payload.kind'
 }
@@ -2307,7 +2303,7 @@ const result = await client.detection
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1ClassifyResponse
+  // TODO: Use 'result.value' of type ApiV1LangdetectResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -2323,7 +2319,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1LangdetectRequestSaplingDetectLanguage](src/models/unions/api-v1-langdetect-request-sapling-detect-language.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1LangdetectRequestSaplingDetectLanguageOneOf](src/models/unions/api-v1-langdetect-request-sapling-detect-language-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -2335,12 +2331,12 @@ if (result.ok) {
 
 **Direct**: `await client.detection.saplingDetectLanguage(request)`
 
-- **OnSuccess**: <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiV1LangdetectResponse](src/models/api-v1-langdetect-response.ts)</code>
 - **OnError**: throws <code>[Detection.SaplingDetectLanguageError](src/resources/detection.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.detection.saplingDetectLanguage(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1ClassifyResponse, Detection.SaplingDetectLanguageError&gt;</code>, with `result.value` of type <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1LangdetectResponse, Detection.SaplingDetectLanguageError&gt;</code>, with `result.value` of type <code>[ApiV1LangdetectResponse](src/models/api-v1-langdetect-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2354,7 +2350,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingDetectPii(request: Detection.SaplingDetectPiiRequest, options?: RequestOptions): ApiPromise&lt;ApiV1SentimentResponse, Detection.SaplingDetectPiiError&gt;</code></summary>
+<summary><code>saplingDetectPii(request: Detection.SaplingDetectPiiRequest, options?: RequestOptions): ApiPromise&lt;ApiV1PiiResponse, Detection.SaplingDetectPiiError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2377,7 +2373,7 @@ Detect personally identifiable information (emails, phone numbers, US SSNs, cred
 ```ts
 try {
   const response = await client.detection.saplingDetectPii({ body: { text: "some example string" } });
-  // TODO: Handle 'response' of type ApiV1SentimentResponse
+  // TODO: Handle 'response' of type ApiV1PiiResponse
 } catch (err) {
   // TODO: Handle 'err' of type Detection.SaplingDetectPiiError, discriminated with 'err.payload.kind'
 }
@@ -2397,7 +2393,7 @@ const result = await client.detection
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1SentimentResponse
+  // TODO: Use 'result.value' of type ApiV1PiiResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -2425,12 +2421,12 @@ if (result.ok) {
 
 **Direct**: `await client.detection.saplingDetectPii(request)`
 
-- **OnSuccess**: <code>[ApiV1SentimentResponse](src/models/api-v1-sentiment-response.ts)</code>
+- **OnSuccess**: <code>[ApiV1PiiResponse](src/models/api-v1-pii-response.ts)</code>
 - **OnError**: throws <code>[Detection.SaplingDetectPiiError](src/resources/detection.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.detection.saplingDetectPii(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1SentimentResponse, Detection.SaplingDetectPiiError&gt;</code>, with `result.value` of type <code>[ApiV1SentimentResponse](src/models/api-v1-sentiment-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1PiiResponse, Detection.SaplingDetectPiiError&gt;</code>, with `result.value` of type <code>[ApiV1PiiResponse](src/models/api-v1-pii-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2444,7 +2440,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingNer(request: Detection.SaplingNerRequest, options?: RequestOptions): ApiPromise&lt;ApiV1ClassifyResponse, Detection.SaplingNerError&gt;</code></summary>
+<summary><code>saplingNer(request: Detection.SaplingNerRequest, options?: RequestOptions): ApiPromise&lt;ApiV1NerResponse, Detection.SaplingNerError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2467,7 +2463,7 @@ Find named entities in a text — people, organizations, locations, dates, times
 ```ts
 try {
   const response = await client.detection.saplingNer({ body: { text: "some example string" } });
-  // TODO: Handle 'response' of type ApiV1ClassifyResponse
+  // TODO: Handle 'response' of type ApiV1NerResponse
 } catch (err) {
   // TODO: Handle 'err' of type Detection.SaplingNerError, discriminated with 'err.payload.kind'
 }
@@ -2485,7 +2481,7 @@ try {
 const result = await client.detection.saplingNer({ body: { text: "some example string" } }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1ClassifyResponse
+  // TODO: Use 'result.value' of type ApiV1NerResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -2501,7 +2497,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1NerRequestSaplingNer](src/models/unions/api-v1-ner-request-sapling-ner.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1NerRequestSaplingNerOneOf](src/models/unions/api-v1-ner-request-sapling-ner-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -2513,12 +2509,12 @@ if (result.ok) {
 
 **Direct**: `await client.detection.saplingNer(request)`
 
-- **OnSuccess**: <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiV1NerResponse](src/models/api-v1-ner-response.ts)</code>
 - **OnError**: throws <code>[Detection.SaplingNerError](src/resources/detection.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.detection.saplingNer(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1ClassifyResponse, Detection.SaplingNerError&gt;</code>, with `result.value` of type <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1NerResponse, Detection.SaplingNerError&gt;</code>, with `result.value` of type <code>[ApiV1NerResponse](src/models/api-v1-ner-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -2591,7 +2587,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1SentimentRequest](src/models/api-v1-sentiment-request.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1ProfanityRequest](src/models/api-v1-profanity-request.ts)</code> | - |
 
 </dd>
 </dl>
@@ -2622,7 +2618,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingSafety(request: Detection.SaplingSafetyRequest, options?: RequestOptions): ApiPromise&lt;ApiV1ClassifyResponse, Detection.SaplingSafetyError&gt;</code></summary>
+<summary><code>saplingSafety(request: Detection.SaplingSafetyRequest, options?: RequestOptions): ApiPromise&lt;ApiV1SafetyResponse, Detection.SaplingSafetyError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -2645,7 +2641,7 @@ Score a text for unsafe content across seven categories — toxicity, profanity,
 ```ts
 try {
   const response = await client.detection.saplingSafety({ body: { text: "some example string" } });
-  // TODO: Handle 'response' of type ApiV1ClassifyResponse
+  // TODO: Handle 'response' of type ApiV1SafetyResponse
 } catch (err) {
   // TODO: Handle 'err' of type Detection.SaplingSafetyError, discriminated with 'err.payload.kind'
 }
@@ -2663,7 +2659,7 @@ try {
 const result = await client.detection.saplingSafety({ body: { text: "some example string" } }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1ClassifyResponse
+  // TODO: Use 'result.value' of type ApiV1SafetyResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -2679,7 +2675,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1SafetyRequestSaplingSafety](src/models/unions/api-v1-safety-request-sapling-safety.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1SafetyRequestSaplingSafetyOneOf](src/models/unions/api-v1-safety-request-sapling-safety-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -2691,12 +2687,12 @@ if (result.ok) {
 
 **Direct**: `await client.detection.saplingSafety(request)`
 
-- **OnSuccess**: <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiV1SafetyResponse](src/models/api-v1-safety-response.ts)</code>
 - **OnError**: throws <code>[Detection.SaplingSafetyError](src/resources/detection.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.detection.saplingSafety(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1ClassifyResponse, Detection.SaplingSafetyError&gt;</code>, with `result.value` of type <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1SafetyResponse, Detection.SaplingSafetyError&gt;</code>, with `result.value` of type <code>[ApiV1SafetyResponse](src/models/api-v1-safety-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3183,7 +3179,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingAutocomplete(request: Generation.SaplingAutocompleteRequest, options?: RequestOptions): ApiPromise&lt;ApiV1CompleteResponse, Generation.SaplingAutocompleteError&gt;</code></summary>
+<summary><code>saplingAutocomplete(request: Generation.SaplingAutocompleteRequest, options?: RequestOptions): ApiPromise&lt;ApiV1CompleteResponseSaplingAutocomplete, Generation.SaplingAutocompleteError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3206,7 +3202,7 @@ Predict how a partially written sentence continues. Send the trailing text the u
 ```ts
 try {
   const response = await client.generation.saplingAutocomplete({ body: { query: "some example string" } });
-  // TODO: Handle 'response' of type ApiV1CompleteResponse
+  // TODO: Handle 'response' of type ApiV1CompleteResponseSaplingAutocomplete
 } catch (err) {
   // TODO: Handle 'err' of type Generation.SaplingAutocompleteError, discriminated with 'err.payload.kind'
 }
@@ -3226,7 +3222,7 @@ const result = await client.generation
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1CompleteResponse
+  // TODO: Use 'result.value' of type ApiV1CompleteResponseSaplingAutocomplete
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3254,12 +3250,12 @@ if (result.ok) {
 
 **Direct**: `await client.generation.saplingAutocomplete(request)`
 
-- **OnSuccess**: <code>[ApiV1CompleteResponse](src/models/unions/api-v1-complete-response.ts)</code>
+- **OnSuccess**: <code>[ApiV1CompleteResponseSaplingAutocomplete](src/models/unions/api-v1-complete-response-sapling-autocomplete.ts)</code>
 - **OnError**: throws <code>[Generation.SaplingAutocompleteError](src/resources/generation.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.generation.saplingAutocomplete(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1CompleteResponse, Generation.SaplingAutocompleteError&gt;</code>, with `result.value` of type <code>[ApiV1CompleteResponse](src/models/unions/api-v1-complete-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1CompleteResponseSaplingAutocomplete, Generation.SaplingAutocompleteError&gt;</code>, with `result.value` of type <code>[ApiV1CompleteResponseSaplingAutocomplete](src/models/unions/api-v1-complete-response-sapling-autocomplete.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3363,7 +3359,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingRephrase(request: Generation.SaplingRephraseRequest, options?: RequestOptions): ApiPromise&lt;ApiV1SentimentResponse, Generation.SaplingRephraseError&gt;</code></summary>
+<summary><code>saplingRephrase(request: Generation.SaplingRephraseRequest, options?: RequestOptions): ApiPromise&lt;ApiV1RephraseResponse, Generation.SaplingRephraseError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3386,7 +3382,7 @@ Generate alternative phrasings of a text. mapping selects the transformation (de
 ```ts
 try {
   const response = await client.generation.saplingRephrase({ body: { text: "some example string" } });
-  // TODO: Handle 'response' of type ApiV1SentimentResponse
+  // TODO: Handle 'response' of type ApiV1RephraseResponse
 } catch (err) {
   // TODO: Handle 'err' of type Generation.SaplingRephraseError, discriminated with 'err.payload.kind'
 }
@@ -3406,7 +3402,7 @@ const result = await client.generation
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1SentimentResponse
+  // TODO: Use 'result.value' of type ApiV1RephraseResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3434,12 +3430,12 @@ if (result.ok) {
 
 **Direct**: `await client.generation.saplingRephrase(request)`
 
-- **OnSuccess**: <code>[ApiV1SentimentResponse](src/models/api-v1-sentiment-response.ts)</code>
+- **OnSuccess**: <code>[ApiV1RephraseResponse](src/models/api-v1-rephrase-response.ts)</code>
 - **OnError**: throws <code>[Generation.SaplingRephraseError](src/resources/generation.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.generation.saplingRephrase(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1SentimentResponse, Generation.SaplingRephraseError&gt;</code>, with `result.value` of type <code>[ApiV1SentimentResponse](src/models/api-v1-sentiment-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1RephraseResponse, Generation.SaplingRephraseError&gt;</code>, with `result.value` of type <code>[ApiV1RephraseResponse](src/models/api-v1-rephrase-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3543,7 +3539,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingSimplify(request: Generation.SaplingSimplifyRequest, options?: RequestOptions): ApiPromise&lt;ApiV1ClassifyResponse, Generation.SaplingSimplifyError&gt;</code></summary>
+<summary><code>saplingSimplify(request: Generation.SaplingSimplifyRequest, options?: RequestOptions): ApiPromise&lt;ApiV1SimplifyResponse, Generation.SaplingSimplifyError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3566,7 +3562,7 @@ Rewrite a text in plain language at a target reading level, keeping all of its c
 ```ts
 try {
   const response = await client.generation.saplingSimplify({ body: { text: "some example string" } });
-  // TODO: Handle 'response' of type ApiV1ClassifyResponse
+  // TODO: Handle 'response' of type ApiV1SimplifyResponse
 } catch (err) {
   // TODO: Handle 'err' of type Generation.SaplingSimplifyError, discriminated with 'err.payload.kind'
 }
@@ -3586,7 +3582,7 @@ const result = await client.generation
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1ClassifyResponse
+  // TODO: Use 'result.value' of type ApiV1SimplifyResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3602,7 +3598,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1SimplifyRequestSaplingSimplify](src/models/unions/api-v1-simplify-request-sapling-simplify.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1SimplifyRequestSaplingSimplifyOneOf](src/models/unions/api-v1-simplify-request-sapling-simplify-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -3614,12 +3610,12 @@ if (result.ok) {
 
 **Direct**: `await client.generation.saplingSimplify(request)`
 
-- **OnSuccess**: <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiV1SimplifyResponse](src/models/api-v1-simplify-response.ts)</code>
 - **OnError**: throws <code>[Generation.SaplingSimplifyError](src/resources/generation.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.generation.saplingSimplify(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1ClassifyResponse, Generation.SaplingSimplifyError&gt;</code>, with `result.value` of type <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1SimplifyResponse, Generation.SaplingSimplifyError&gt;</code>, with `result.value` of type <code>[ApiV1SimplifyResponse](src/models/api-v1-simplify-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3633,7 +3629,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingSummarize(request: Generation.SaplingSummarizeRequest, options?: RequestOptions): ApiPromise&lt;ApiV1ClassifyResponse, Generation.SaplingSummarizeError&gt;</code></summary>
+<summary><code>saplingSummarize(request: Generation.SaplingSummarizeRequest, options?: RequestOptions): ApiPromise&lt;ApiV1SummarizeResponse, Generation.SaplingSummarizeError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3656,7 +3652,7 @@ Summarize a longer text, webpage or email thread (HTML input is accepted and fla
 ```ts
 try {
   const response = await client.generation.saplingSummarize({ body: { text: "some example string" } });
-  // TODO: Handle 'response' of type ApiV1ClassifyResponse
+  // TODO: Handle 'response' of type ApiV1SummarizeResponse
 } catch (err) {
   // TODO: Handle 'err' of type Generation.SaplingSummarizeError, discriminated with 'err.payload.kind'
 }
@@ -3676,7 +3672,7 @@ const result = await client.generation
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1ClassifyResponse
+  // TODO: Use 'result.value' of type ApiV1SummarizeResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3692,7 +3688,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1SummarizeRequestSaplingSummarize](src/models/unions/api-v1-summarize-request-sapling-summarize.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1SummarizeRequestSaplingSummarizeOneOf](src/models/unions/api-v1-summarize-request-sapling-summarize-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -3704,12 +3700,12 @@ if (result.ok) {
 
 **Direct**: `await client.generation.saplingSummarize(request)`
 
-- **OnSuccess**: <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiV1SummarizeResponse](src/models/api-v1-summarize-response.ts)</code>
 - **OnError**: throws <code>[Generation.SaplingSummarizeError](src/resources/generation.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.generation.saplingSummarize(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1ClassifyResponse, Generation.SaplingSummarizeError&gt;</code>, with `result.value` of type <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1SummarizeResponse, Generation.SaplingSummarizeError&gt;</code>, with `result.value` of type <code>[ApiV1SummarizeResponse](src/models/api-v1-summarize-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -3815,7 +3811,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingTranslate(request: Generation.SaplingTranslateRequest, options?: RequestOptions): ApiPromise&lt;ApiV1ClassifyResponse, Generation.SaplingTranslateError&gt;</code></summary>
+<summary><code>saplingTranslate(request: Generation.SaplingTranslateRequest, options?: RequestOptions): ApiPromise&lt;ApiV1TranslateResponse, Generation.SaplingTranslateError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -3838,7 +3834,7 @@ Translate a text into a target language with an LLM. Returns translation, the de
 ```ts
 try {
   const response = await client.generation.saplingTranslate({ body: { text: "some example string" } });
-  // TODO: Handle 'response' of type ApiV1ClassifyResponse
+  // TODO: Handle 'response' of type ApiV1TranslateResponse
 } catch (err) {
   // TODO: Handle 'err' of type Generation.SaplingTranslateError, discriminated with 'err.payload.kind'
 }
@@ -3858,7 +3854,7 @@ const result = await client.generation
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1ClassifyResponse
+  // TODO: Use 'result.value' of type ApiV1TranslateResponse
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -3874,7 +3870,7 @@ if (result.ok) {
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>body</code> | <code>[ApiV1TranslateRequestSaplingTranslate](src/models/unions/api-v1-translate-request-sapling-translate.ts)</code> | - |
+| <code>body</code> | <code>[ApiV1TranslateRequestSaplingTranslateOneOf](src/models/unions/api-v1-translate-request-sapling-translate-one-of.ts)</code> | - |
 
 </dd>
 </dl>
@@ -3886,12 +3882,12 @@ if (result.ok) {
 
 **Direct**: `await client.generation.saplingTranslate(request)`
 
-- **OnSuccess**: <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiV1TranslateResponse](src/models/api-v1-translate-response.ts)</code>
 - **OnError**: throws <code>[Generation.SaplingTranslateError](src/resources/generation.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.generation.saplingTranslate(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1ClassifyResponse, Generation.SaplingTranslateError&gt;</code>, with `result.value` of type <code>[ApiV1ClassifyResponse](src/models/api-v1-classify-response.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1TranslateResponse, Generation.SaplingTranslateError&gt;</code>, with `result.value` of type <code>[ApiV1TranslateResponse](src/models/api-v1-translate-response.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -4003,7 +3999,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingAddCustomFilter(request: Proofreading.SaplingAddCustomFilterRequest, options?: RequestOptions): ApiPromise&lt;ApiV1CustomFilterResponse1, Proofreading.SaplingAddCustomFilterError&gt;</code></summary>
+<summary><code>saplingAddCustomFilter(request: Proofreading.SaplingAddCustomFilterRequest, options?: RequestOptions): ApiPromise&lt;ApiV1CustomFilterResponseSaplingAddCustomFilter, Proofreading.SaplingAddCustomFilterError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4026,7 +4022,7 @@ Suppress suggestions that change `inp` into `out`. Note the request keys are `in
 ```ts
 try {
   const response = await client.proofreading.saplingAddCustomFilter({ body: {} });
-  // TODO: Handle 'response' of type ApiV1CustomFilterResponse1
+  // TODO: Handle 'response' of type ApiV1CustomFilterResponseSaplingAddCustomFilter
 } catch (err) {
   // TODO: Handle 'err' of type Proofreading.SaplingAddCustomFilterError, discriminated with 'err.payload.kind'
 }
@@ -4044,7 +4040,7 @@ try {
 const result = await client.proofreading.saplingAddCustomFilter({ body: {} }).asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1CustomFilterResponse1
+  // TODO: Use 'result.value' of type ApiV1CustomFilterResponseSaplingAddCustomFilter
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -4072,12 +4068,12 @@ if (result.ok) {
 
 **Direct**: `await client.proofreading.saplingAddCustomFilter(request)`
 
-- **OnSuccess**: <code>[ApiV1CustomFilterResponse1](src/models/api-v1-custom-filter-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1CustomFilterResponseSaplingAddCustomFilter](src/models/api-v1-custom-filter-response-sapling-add-custom-filter.ts)</code>
 - **OnError**: throws <code>[Proofreading.SaplingAddCustomFilterError](src/resources/proofreading.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.proofreading.saplingAddCustomFilter(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1CustomFilterResponse1, Proofreading.SaplingAddCustomFilterError&gt;</code>, with `result.value` of type <code>[ApiV1CustomFilterResponse1](src/models/api-v1-custom-filter-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1CustomFilterResponseSaplingAddCustomFilter, Proofreading.SaplingAddCustomFilterError&gt;</code>, with `result.value` of type <code>[ApiV1CustomFilterResponseSaplingAddCustomFilter](src/models/api-v1-custom-filter-response-sapling-add-custom-filter.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -4091,7 +4087,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingAddCustomMapping(request: Proofreading.SaplingAddCustomMappingRequest, options?: RequestOptions): ApiPromise&lt;ApiV1CustomMappingResponse1, Proofreading.SaplingAddCustomMappingError&gt;</code></summary>
+<summary><code>saplingAddCustomMapping(request: Proofreading.SaplingAddCustomMappingRequest, options?: RequestOptions): ApiPromise&lt;ApiV1CustomMappingResponseSaplingAddCustomMapping, Proofreading.SaplingAddCustomMappingError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4116,7 +4112,7 @@ try {
   const response = await client.proofreading.saplingAddCustomMapping({
     body: { entry: "some example string", mapping: "some example string" },
   });
-  // TODO: Handle 'response' of type ApiV1CustomMappingResponse1
+  // TODO: Handle 'response' of type ApiV1CustomMappingResponseSaplingAddCustomMapping
 } catch (err) {
   // TODO: Handle 'err' of type Proofreading.SaplingAddCustomMappingError, discriminated with 'err.payload.kind'
 }
@@ -4136,7 +4132,7 @@ const result = await client.proofreading
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1CustomMappingResponse1
+  // TODO: Use 'result.value' of type ApiV1CustomMappingResponseSaplingAddCustomMapping
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -4164,12 +4160,12 @@ if (result.ok) {
 
 **Direct**: `await client.proofreading.saplingAddCustomMapping(request)`
 
-- **OnSuccess**: <code>[ApiV1CustomMappingResponse1](src/models/api-v1-custom-mapping-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1CustomMappingResponseSaplingAddCustomMapping](src/models/api-v1-custom-mapping-response-sapling-add-custom-mapping.ts)</code>
 - **OnError**: throws <code>[Proofreading.SaplingAddCustomMappingError](src/resources/proofreading.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.proofreading.saplingAddCustomMapping(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1CustomMappingResponse1, Proofreading.SaplingAddCustomMappingError&gt;</code>, with `result.value` of type <code>[ApiV1CustomMappingResponse1](src/models/api-v1-custom-mapping-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1CustomMappingResponseSaplingAddCustomMapping, Proofreading.SaplingAddCustomMappingError&gt;</code>, with `result.value` of type <code>[ApiV1CustomMappingResponseSaplingAddCustomMapping](src/models/api-v1-custom-mapping-response-sapling-add-custom-mapping.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw
@@ -4183,7 +4179,7 @@ if (result.ok) {
 </details>
 
 <details>
-<summary><code>saplingAddDictionaryEntry(request: Proofreading.SaplingAddDictionaryEntryRequest, options?: RequestOptions): ApiPromise&lt;ApiV1DictionaryResponse1, Proofreading.SaplingAddDictionaryEntryError&gt;</code></summary>
+<summary><code>saplingAddDictionaryEntry(request: Proofreading.SaplingAddDictionaryEntryRequest, options?: RequestOptions): ApiPromise&lt;ApiV1DictionaryResponseSaplingAddDictionaryEntry, Proofreading.SaplingAddDictionaryEntryError&gt;</code></summary>
 
 <dl>
 <dd>
@@ -4208,7 +4204,7 @@ try {
   const response = await client.proofreading.saplingAddDictionaryEntry({
     body: { entry: "some example string" },
   });
-  // TODO: Handle 'response' of type ApiV1DictionaryResponse1
+  // TODO: Handle 'response' of type ApiV1DictionaryResponseSaplingAddDictionaryEntry
 } catch (err) {
   // TODO: Handle 'err' of type Proofreading.SaplingAddDictionaryEntryError, discriminated with 'err.payload.kind'
 }
@@ -4228,7 +4224,7 @@ const result = await client.proofreading
   .asApiResult();
 // TODO: Use 'result.status' and 'result.headers' to read the raw response status and headers
 if (result.ok) {
-  // TODO: Use 'result.value' of type ApiV1DictionaryResponse1
+  // TODO: Use 'result.value' of type ApiV1DictionaryResponseSaplingAddDictionaryEntry
 } else {
   // TODO: Handle 'result', discriminated with 'result.payload.kind'
 }
@@ -4256,12 +4252,12 @@ if (result.ok) {
 
 **Direct**: `await client.proofreading.saplingAddDictionaryEntry(request)`
 
-- **OnSuccess**: <code>[ApiV1DictionaryResponse1](src/models/api-v1-dictionary-response1.ts)</code>
+- **OnSuccess**: <code>[ApiV1DictionaryResponseSaplingAddDictionaryEntry](src/models/api-v1-dictionary-response-sapling-add-dictionary-entry.ts)</code>
 - **OnError**: throws <code>[Proofreading.SaplingAddDictionaryEntryError](src/resources/proofreading.ts)</code>, with `err.payload` discriminated on `kind`
 
 **As ApiResult**: `await client.proofreading.saplingAddDictionaryEntry(request).asApiResult()`
 
-- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1DictionaryResponse1, Proofreading.SaplingAddDictionaryEntryError&gt;</code>, with `result.value` of type <code>[ApiV1DictionaryResponse1](src/models/api-v1-dictionary-response1.ts)</code>
+- **OnSuccess**: <code>[ApiResult](src/core/api-promise.ts)&lt;ApiV1DictionaryResponseSaplingAddDictionaryEntry, Proofreading.SaplingAddDictionaryEntryError&gt;</code>, with `result.value` of type <code>[ApiV1DictionaryResponseSaplingAddDictionaryEntry](src/models/api-v1-dictionary-response-sapling-add-dictionary-entry.ts)</code>
 - **OnError**: `result.payload` discriminated on `kind`, with `result.message`
 
 **Thrown**: <code>[SaplingError](src/core/errors.ts)</code> on any operational failure — a caller abort and a programmer error stay outside the family and reach you raw

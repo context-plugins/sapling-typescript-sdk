@@ -9,10 +9,6 @@ import type { ErrorDecoders } from "../core/response-decoder.js";
 import { uuid } from "../core/uuid.js";
 import * as s from "../core/validation/index.js";
 import {
-  apiV1ClassifyResponseSchema,
-  type ApiV1ClassifyResponse,
-} from "../models/api-v1-classify-response.js";
-import {
   apiV1CompleteAcceptRequestSchema,
   type ApiV1CompleteAcceptRequest,
 } from "../models/api-v1-complete-accept-request.js";
@@ -25,17 +21,21 @@ import {
   type ApiV1CompleteRequest,
 } from "../models/api-v1-complete-request.js";
 import {
-  apiV1FileExtract400Error1Schema,
-  type ApiV1FileExtract400Error1,
-} from "../models/api-v1-file-extract400-error1.js";
-import {
-  apiV1FileExtract413Error1Schema,
-  type ApiV1FileExtract413Error1,
-} from "../models/api-v1-file-extract413-error1.js";
-import {
   apiV1FileSummarizeResponseSchema,
   type ApiV1FileSummarizeResponse,
 } from "../models/api-v1-file-summarize-response.js";
+import {
+  apiV1FileSummarize400ErrorSaplingSummarizeFileSchema,
+  type ApiV1FileSummarize400ErrorSaplingSummarizeFile,
+} from "../models/api-v1-file-summarize400-error-sapling-summarize-file.js";
+import {
+  apiV1FileSummarize413ErrorSaplingSummarizeFileSchema,
+  type ApiV1FileSummarize413ErrorSaplingSummarizeFile,
+} from "../models/api-v1-file-summarize413-error-sapling-summarize-file.js";
+import {
+  apiV1FileSummarize429ErrorSaplingSummarizeFileSchema,
+  type ApiV1FileSummarize429ErrorSaplingSummarizeFile,
+} from "../models/api-v1-file-summarize429-error-sapling-summarize-file.js";
 import {
   apiV1ParaphraseRequestSchema,
   type ApiV1ParaphraseRequest,
@@ -44,7 +44,19 @@ import {
   apiV1ParaphraseResponseSchema,
   type ApiV1ParaphraseResponse,
 } from "../models/api-v1-paraphrase-response.js";
+import {
+  apiV1Paraphrase429ErrorSaplingParaphraseSchema,
+  type ApiV1Paraphrase429ErrorSaplingParaphrase,
+} from "../models/api-v1-paraphrase429-error-sapling-paraphrase.js";
 import { apiV1RephraseRequestSchema, type ApiV1RephraseRequest } from "../models/api-v1-rephrase-request.js";
+import {
+  apiV1RephraseResponseSchema,
+  type ApiV1RephraseResponse,
+} from "../models/api-v1-rephrase-response.js";
+import {
+  apiV1Rephrase429ErrorSaplingRephraseSchema,
+  type ApiV1Rephrase429ErrorSaplingRephrase,
+} from "../models/api-v1-rephrase429-error-sapling-rephrase.js";
 import {
   apiV1SentenceSplitRequestInternalSchema,
   type ApiV1SentenceSplitRequest,
@@ -54,33 +66,49 @@ import {
   type ApiV1SentenceSplitResponse,
 } from "../models/api-v1-sentence-split-response.js";
 import {
-  apiV1SentimentResponseSchema,
-  type ApiV1SentimentResponse,
-} from "../models/api-v1-sentiment-response.js";
+  apiV1SentenceSplit429ErrorSaplingSentenceSplitSchema,
+  type ApiV1SentenceSplit429ErrorSaplingSentenceSplit,
+} from "../models/api-v1-sentence-split429-error-sapling-sentence-split.js";
+import {
+  apiV1SimplifyResponseSchema,
+  type ApiV1SimplifyResponse,
+} from "../models/api-v1-simplify-response.js";
+import {
+  apiV1SummarizeResponseSchema,
+  type ApiV1SummarizeResponse,
+} from "../models/api-v1-summarize-response.js";
+import {
+  apiV1Summarize429ErrorSaplingSummarizeSchema,
+  type ApiV1Summarize429ErrorSaplingSummarize,
+} from "../models/api-v1-summarize429-error-sapling-summarize.js";
+import {
+  apiV1TranslateResponseSchema,
+  type ApiV1TranslateResponse,
+} from "../models/api-v1-translate-response.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { payloadTooLarge1Schema, type PayloadTooLarge1 } from "../models/payload-too-large1.js";
-import { paymentRequired1Schema, type PaymentRequired1 } from "../models/payment-required1.js";
-import { rateLimited1Schema, type RateLimited1 } from "../models/rate-limited1.js";
+import { payloadTooLargeModelSchema, type PayloadTooLargeModel } from "../models/payload-too-large-model.js";
+import { paymentRequiredModelSchema, type PaymentRequiredModel } from "../models/payment-required-model.js";
+import { rateLimitedModelSchema, type RateLimitedModel } from "../models/rate-limited-model.js";
 import {
-  apiV1CompleteAcceptResponseSaplingAcceptCompletionSchema,
-  type ApiV1CompleteAcceptResponseSaplingAcceptCompletion,
-} from "../models/unions/api-v1-complete-accept-response-sapling-accept-completion.js";
+  apiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOfSchema,
+  type ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf,
+} from "../models/unions/api-v1-complete-accept-response-sapling-accept-completion-any-of.js";
 import {
-  apiV1CompleteResponseSchema,
-  type ApiV1CompleteResponse,
-} from "../models/unions/api-v1-complete-response.js";
+  apiV1CompleteResponseSaplingAutocompleteSchema,
+  type ApiV1CompleteResponseSaplingAutocomplete,
+} from "../models/unions/api-v1-complete-response-sapling-autocomplete.js";
 import {
-  apiV1SimplifyRequestSaplingSimplifyInternalSchema,
-  type ApiV1SimplifyRequestSaplingSimplify,
-} from "../models/unions/api-v1-simplify-request-sapling-simplify.js";
+  apiV1SimplifyRequestSaplingSimplifyOneOfInternalSchema,
+  type ApiV1SimplifyRequestSaplingSimplifyOneOf,
+} from "../models/unions/api-v1-simplify-request-sapling-simplify-one-of.js";
 import {
-  apiV1SummarizeRequestSaplingSummarizeInternalSchema,
-  type ApiV1SummarizeRequestSaplingSummarize,
-} from "../models/unions/api-v1-summarize-request-sapling-summarize.js";
+  apiV1SummarizeRequestSaplingSummarizeOneOfInternalSchema,
+  type ApiV1SummarizeRequestSaplingSummarizeOneOf,
+} from "../models/unions/api-v1-summarize-request-sapling-summarize-one-of.js";
 import {
-  apiV1TranslateRequestSaplingTranslateInternalSchema,
-  type ApiV1TranslateRequestSaplingTranslate,
-} from "../models/unions/api-v1-translate-request-sapling-translate.js";
+  apiV1TranslateRequestSaplingTranslateOneOfInternalSchema,
+  type ApiV1TranslateRequestSaplingTranslateOneOf,
+} from "../models/unions/api-v1-translate-request-sapling-translate-one-of.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -98,7 +126,7 @@ export class Generation {
   }
 
   /**
-   * sapling_accept_completion
+   * Record an accepted completion
    *
    * @remarks
    * Report that the user accepted an autocomplete suggestion. `context` must be exactly the
@@ -137,7 +165,7 @@ export class Generation {
   }
 
   /**
-   * sapling_autocomplete
+   * Autocomplete a sentence
    *
    * @remarks
    * Predict how a partially written sentence continues. Send the trailing text the user has typed
@@ -158,7 +186,7 @@ export class Generation {
   saplingAutocomplete(
     request: Generation.SaplingAutocompleteRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1CompleteResponse, Generation.SaplingAutocompleteError> {
+  ): ApiPromise<ApiV1CompleteResponseSaplingAutocomplete, Generation.SaplingAutocompleteError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -170,7 +198,7 @@ export class Generation {
         body: { kind: "json", value: request.body, schema: apiV1CompleteRequestInternalSchema },
       },
       {
-        success: { kind: "json", schema: apiV1CompleteResponseSchema },
+        success: { kind: "json", schema: apiV1CompleteResponseSaplingAutocompleteSchema },
         errorFactory: Generation.SaplingAutocompleteError,
       },
       options,
@@ -178,7 +206,7 @@ export class Generation {
   }
 
   /**
-   * sapling_paraphrase
+   * Paraphrase text (deprecated)
    *
    * @remarks
    * DEPRECATED: use /api/v1/rephrase with mapping="paraphrase". Rewrites text with a chosen
@@ -220,7 +248,7 @@ export class Generation {
   }
 
   /**
-   * sapling_rephrase
+   * Rephrase / paraphrase
    *
    * @remarks
    * Generate alternative phrasings of a text. mapping selects the transformation (default
@@ -239,7 +267,7 @@ export class Generation {
   saplingRephrase(
     request: Generation.SaplingRephraseRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1SentimentResponse, Generation.SaplingRephraseError> {
+  ): ApiPromise<ApiV1RephraseResponse, Generation.SaplingRephraseError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -251,7 +279,7 @@ export class Generation {
         body: { kind: "json", value: request.body, schema: apiV1RephraseRequestSchema },
       },
       {
-        success: { kind: "json", schema: apiV1SentimentResponseSchema },
+        success: { kind: "json", schema: apiV1RephraseResponseSchema },
         errorFactory: Generation.SaplingRephraseError,
       },
       options,
@@ -259,7 +287,7 @@ export class Generation {
   }
 
   /**
-   * sapling_sentence_split
+   * Split run-on sentences
    *
    * @remarks
    * Rewrite text, breaking run-on sentences into shorter ones. Input is limited to 400 characters.
@@ -297,7 +325,7 @@ export class Generation {
   }
 
   /**
-   * sapling_simplify
+   * Plain-language simplification
    *
    * @remarks
    * Rewrite a text in plain language at a target reading level, keeping all of its content,
@@ -320,7 +348,7 @@ export class Generation {
   saplingSimplify(
     request: Generation.SaplingSimplifyRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1ClassifyResponse, Generation.SaplingSimplifyError> {
+  ): ApiPromise<ApiV1SimplifyResponse, Generation.SaplingSimplifyError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -332,11 +360,11 @@ export class Generation {
         body: {
           kind: "json",
           value: request.body,
-          schema: apiV1SimplifyRequestSaplingSimplifyInternalSchema,
+          schema: apiV1SimplifyRequestSaplingSimplifyOneOfInternalSchema,
         },
       },
       {
-        success: { kind: "json", schema: apiV1ClassifyResponseSchema },
+        success: { kind: "json", schema: apiV1SimplifyResponseSchema },
         errorFactory: Generation.SaplingSimplifyError,
       },
       options,
@@ -344,7 +372,7 @@ export class Generation {
   }
 
   /**
-   * sapling_summarize
+   * Summarize text
    *
    * @remarks
    * Summarize a longer text, webpage or email thread (HTML input is accepted and flattened).
@@ -364,7 +392,7 @@ export class Generation {
   saplingSummarize(
     request: Generation.SaplingSummarizeRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1ClassifyResponse, Generation.SaplingSummarizeError> {
+  ): ApiPromise<ApiV1SummarizeResponse, Generation.SaplingSummarizeError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -376,11 +404,11 @@ export class Generation {
         body: {
           kind: "json",
           value: request.body,
-          schema: apiV1SummarizeRequestSaplingSummarizeInternalSchema,
+          schema: apiV1SummarizeRequestSaplingSummarizeOneOfInternalSchema,
         },
       },
       {
-        success: { kind: "json", schema: apiV1ClassifyResponseSchema },
+        success: { kind: "json", schema: apiV1SummarizeResponseSchema },
         errorFactory: Generation.SaplingSummarizeError,
       },
       options,
@@ -388,7 +416,7 @@ export class Generation {
   }
 
   /**
-   * sapling_summarize_file
+   * Summarize an uploaded document
    *
    * @remarks
    * Upload a document (.pdf, .docx, .pptx, .odt, .txt, .md, .html or .htm, up to 30MB) and
@@ -417,11 +445,7 @@ export class Generation {
         auth: orAnonymous(this.#auth.bearerAuth),
         pathParams: [],
         query: [
-          {
-            name: "return_usageQuery",
-            value: request.returnUsageQuery,
-            schema: s.defaulted(s.boolean(), false),
-          },
+          { name: "return_usage", value: request.returnUsageQuery, schema: s.defaulted(s.boolean(), false) },
           { name: "key", value: request.key, schema: s.optional(s.string()) },
         ],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
@@ -448,7 +472,7 @@ export class Generation {
   }
 
   /**
-   * sapling_translate
+   * Translate text
    *
    * @remarks
    * Translate a text into a target language with an LLM. Returns translation, the detected source
@@ -473,7 +497,7 @@ export class Generation {
   saplingTranslate(
     request: Generation.SaplingTranslateRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1ClassifyResponse, Generation.SaplingTranslateError> {
+  ): ApiPromise<ApiV1TranslateResponse, Generation.SaplingTranslateError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -485,11 +509,11 @@ export class Generation {
         body: {
           kind: "json",
           value: request.body,
-          schema: apiV1TranslateRequestSaplingTranslateInternalSchema,
+          schema: apiV1TranslateRequestSaplingTranslateOneOfInternalSchema,
         },
       },
       {
-        success: { kind: "json", schema: apiV1ClassifyResponseSchema },
+        success: { kind: "json", schema: apiV1TranslateResponseSchema },
         errorFactory: Generation.SaplingTranslateError,
       },
       options,
@@ -507,26 +531,26 @@ export namespace Generation {
   export class SaplingAcceptCompletionError extends ApiError {
     declare readonly payload:
       | Declared<
-          "apiV1CompleteAcceptResponseSaplingAcceptCompletion",
-          ApiV1CompleteAcceptResponseSaplingAcceptCompletion
+          "apiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf",
+          ApiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf
         >
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error3", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingAcceptCompletionError> = [
       {
         on: 400,
-        kind: "apiV1CompleteAcceptResponseSaplingAcceptCompletion",
-        decode: { kind: "json", schema: apiV1CompleteAcceptResponseSaplingAcceptCompletionSchema },
+        kind: "apiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOf",
+        decode: { kind: "json", schema: apiV1CompleteAcceptResponseSaplingAcceptCompletionAnyOfSchema },
       },
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -539,9 +563,9 @@ export namespace Generation {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -549,9 +573,9 @@ export namespace Generation {
     static readonly errors: ErrorDecoders<SaplingAutocompleteError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -565,20 +589,24 @@ export namespace Generation {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"apiV1Paraphrase429ErrorSaplingParaphrase", ApiV1Paraphrase429ErrorSaplingParaphrase>
       | Declared<"error4", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingParaphraseError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      {
+        on: 429,
+        kind: "apiV1Paraphrase429ErrorSaplingParaphrase",
+        decode: { kind: "json", schema: apiV1Paraphrase429ErrorSaplingParaphraseSchema },
+      },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -591,9 +619,9 @@ export namespace Generation {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"apiV1Rephrase429ErrorSaplingRephrase", ApiV1Rephrase429ErrorSaplingRephrase>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -601,9 +629,13 @@ export namespace Generation {
     static readonly errors: ErrorDecoders<SaplingRephraseError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      {
+        on: 429,
+        kind: "apiV1Rephrase429ErrorSaplingRephrase",
+        decode: { kind: "json", schema: apiV1Rephrase429ErrorSaplingRephraseSchema },
+      },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -617,35 +649,42 @@ export namespace Generation {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<
+          "apiV1SentenceSplit429ErrorSaplingSentenceSplit",
+          ApiV1SentenceSplit429ErrorSaplingSentenceSplit
+        >
       | Declared<"error4", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingSentenceSplitError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      {
+        on: 429,
+        kind: "apiV1SentenceSplit429ErrorSaplingSentenceSplit",
+        decode: { kind: "json", schema: apiV1SentenceSplit429ErrorSaplingSentenceSplitSchema },
+      },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
 
   export type SaplingSimplifyRequest = {
-    body: ApiV1SimplifyRequestSaplingSimplify;
+    body: ApiV1SimplifyRequestSaplingSimplifyOneOf;
   };
 
   export class SaplingSimplifyError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
@@ -654,9 +693,9 @@ export namespace Generation {
     static readonly errors: ErrorDecoders<SaplingSimplifyError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },
@@ -664,16 +703,16 @@ export namespace Generation {
   }
 
   export type SaplingSummarizeRequest = {
-    body: ApiV1SummarizeRequestSaplingSummarize;
+    body: ApiV1SummarizeRequestSaplingSummarizeOneOf;
   };
 
   export class SaplingSummarizeError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"apiV1Summarize429ErrorSaplingSummarize", ApiV1Summarize429ErrorSaplingSummarize>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
@@ -682,9 +721,13 @@ export namespace Generation {
     static readonly errors: ErrorDecoders<SaplingSummarizeError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      {
+        on: 429,
+        kind: "apiV1Summarize429ErrorSaplingSummarize",
+        decode: { kind: "json", schema: apiV1Summarize429ErrorSaplingSummarizeSchema },
+      },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },
@@ -721,12 +764,21 @@ export namespace Generation {
 
   export class SaplingSummarizeFileError extends ApiError {
     declare readonly payload:
-      | Declared<"apiV1FileExtract400Error1", ApiV1FileExtract400Error1>
+      | Declared<
+          "apiV1FileSummarize400ErrorSaplingSummarizeFile",
+          ApiV1FileSummarize400ErrorSaplingSummarizeFile
+        >
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
-      | Declared<"apiV1FileExtract413Error1", ApiV1FileExtract413Error1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<
+          "apiV1FileSummarize413ErrorSaplingSummarizeFile",
+          ApiV1FileSummarize413ErrorSaplingSummarizeFile
+        >
+      | Declared<
+          "apiV1FileSummarize429ErrorSaplingSummarizeFile",
+          ApiV1FileSummarize429ErrorSaplingSummarizeFile
+        >
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -734,34 +786,38 @@ export namespace Generation {
     static readonly errors: ErrorDecoders<SaplingSummarizeFileError> = [
       {
         on: 400,
-        kind: "apiV1FileExtract400Error1",
-        decode: { kind: "json", schema: apiV1FileExtract400Error1Schema },
+        kind: "apiV1FileSummarize400ErrorSaplingSummarizeFile",
+        decode: { kind: "json", schema: apiV1FileSummarize400ErrorSaplingSummarizeFileSchema },
       },
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
       {
         on: 413,
-        kind: "apiV1FileExtract413Error1",
-        decode: { kind: "json", schema: apiV1FileExtract413Error1Schema },
+        kind: "apiV1FileSummarize413ErrorSaplingSummarizeFile",
+        decode: { kind: "json", schema: apiV1FileSummarize413ErrorSaplingSummarizeFileSchema },
       },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      {
+        on: 429,
+        kind: "apiV1FileSummarize429ErrorSaplingSummarizeFile",
+        decode: { kind: "json", schema: apiV1FileSummarize429ErrorSaplingSummarizeFileSchema },
+      },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
 
   export type SaplingTranslateRequest = {
-    body: ApiV1TranslateRequestSaplingTranslate;
+    body: ApiV1TranslateRequestSaplingTranslateOneOf;
   };
 
   export class SaplingTranslateError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
@@ -770,9 +826,9 @@ export namespace Generation {
     static readonly errors: ErrorDecoders<SaplingTranslateError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },

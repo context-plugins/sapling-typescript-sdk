@@ -15,7 +15,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1EditsAcceptResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingAcceptEditError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"apiV1EditsAcceptResponseSaplingAcceptEdit"` [400] `ApiV1EditsAcceptResponseSaplingAcceptEdit` · `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"apiV1EditsAcceptResponseSaplingAcceptEditAnyOf"` [400] `ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf` · `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingAcceptEditRequest` (2):
 
@@ -28,21 +28,21 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | --- | --- | --- |
 | `ApiV1EditsAcceptRequest` | `apiV1EditsAcceptRequestSchema` | `src/models/api-v1-edits-accept-request.ts` |
 | `ApiV1EditsAcceptResponse` | `apiV1EditsAcceptResponseSchema` | `src/models/api-v1-edits-accept-response.ts` |
-| `ApiV1EditsAcceptResponseSaplingAcceptEdit` | `apiV1EditsAcceptResponseSaplingAcceptEditSchema` | `src/models/unions/api-v1-edits-accept-response-sapling-accept-edit.ts` |
+| `ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf` | `apiV1EditsAcceptResponseSaplingAcceptEditAnyOfSchema` | `src/models/unions/api-v1-edits-accept-response-sapling-accept-edit-any-of.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
 
 ### saplingAddCustomFilter
 
-- **Signature**: `saplingAddCustomFilter(request: Proofreading.SaplingAddCustomFilterRequest, options?: RequestOptions): ApiPromise<ApiV1CustomFilterResponse1, Proofreading.SaplingAddCustomFilterError>`
+- **Signature**: `saplingAddCustomFilter(request: Proofreading.SaplingAddCustomFilterRequest, options?: RequestOptions): ApiPromise<ApiV1CustomFilterResponseSaplingAddCustomFilter, Proofreading.SaplingAddCustomFilterError>`
 - **Wire**: `POST /api/v1/custom_filter`
 - **Auth**: `bearerAuth` or anonymous — sent when it is configured, otherwise nothing
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `ApiV1CustomFilterResponse1`
+- **Returns**: `ApiV1CustomFilterResponseSaplingAddCustomFilter`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingAddCustomFilterError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingAddCustomFilterRequest` (1):
 
@@ -53,21 +53,21 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ApiV1CustomFilterRequest` | `apiV1CustomFilterRequestSchema` | `src/models/api-v1-custom-filter-request.ts` |
-| `ApiV1CustomFilterResponse1` | `apiV1CustomFilterResponse1Schema` | `src/models/api-v1-custom-filter-response1.ts` |
+| `ApiV1CustomFilterResponseSaplingAddCustomFilter` | `apiV1CustomFilterResponseSaplingAddCustomFilterSchema` | `src/models/api-v1-custom-filter-response-sapling-add-custom-filter.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
 
 ### saplingAddCustomMapping
 
-- **Signature**: `saplingAddCustomMapping(request: Proofreading.SaplingAddCustomMappingRequest, options?: RequestOptions): ApiPromise<ApiV1CustomMappingResponse1, Proofreading.SaplingAddCustomMappingError>`
+- **Signature**: `saplingAddCustomMapping(request: Proofreading.SaplingAddCustomMappingRequest, options?: RequestOptions): ApiPromise<ApiV1CustomMappingResponseSaplingAddCustomMapping, Proofreading.SaplingAddCustomMappingError>`
 - **Wire**: `POST /api/v1/custom_mapping`
 - **Auth**: `bearerAuth` or anonymous — sent when it is configured, otherwise nothing
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `ApiV1CustomMappingResponse1`
+- **Returns**: `ApiV1CustomMappingResponseSaplingAddCustomMapping`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingAddCustomMappingError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingAddCustomMappingRequest` (1):
 
@@ -78,21 +78,21 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ApiV1CustomMappingRequest` | `apiV1CustomMappingRequestSchema` | `src/models/api-v1-custom-mapping-request.ts` |
-| `ApiV1CustomMappingResponse1` | `apiV1CustomMappingResponse1Schema` | `src/models/api-v1-custom-mapping-response1.ts` |
+| `ApiV1CustomMappingResponseSaplingAddCustomMapping` | `apiV1CustomMappingResponseSaplingAddCustomMappingSchema` | `src/models/api-v1-custom-mapping-response-sapling-add-custom-mapping.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
 
 ### saplingAddDictionaryEntry
 
-- **Signature**: `saplingAddDictionaryEntry(request: Proofreading.SaplingAddDictionaryEntryRequest, options?: RequestOptions): ApiPromise<ApiV1DictionaryResponse1, Proofreading.SaplingAddDictionaryEntryError>`
+- **Signature**: `saplingAddDictionaryEntry(request: Proofreading.SaplingAddDictionaryEntryRequest, options?: RequestOptions): ApiPromise<ApiV1DictionaryResponseSaplingAddDictionaryEntry, Proofreading.SaplingAddDictionaryEntryError>`
 - **Wire**: `POST /api/v1/dictionary`
 - **Auth**: `bearerAuth` or anonymous — sent when it is configured, otherwise nothing
 - **Request body**: `application/json` — the `body` field
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
-- **Returns**: `ApiV1DictionaryResponse1`
+- **Returns**: `ApiV1DictionaryResponseSaplingAddDictionaryEntry`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingAddDictionaryEntryError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingAddDictionaryEntryRequest` (1):
 
@@ -103,10 +103,10 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `ApiV1DictionaryRequest` | `apiV1DictionaryRequestSchema` | `src/models/api-v1-dictionary-request.ts` |
-| `ApiV1DictionaryResponse1` | `apiV1DictionaryResponse1Schema` | `src/models/api-v1-dictionary-response1.ts` |
+| `ApiV1DictionaryResponseSaplingAddDictionaryEntry` | `apiV1DictionaryResponseSaplingAddDictionaryEntrySchema` | `src/models/api-v1-dictionary-response-sapling-add-dictionary-entry.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
 
 ### saplingDeleteCustomFilter
 
@@ -117,7 +117,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingDeleteCustomFilterError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingDeleteCustomFilterRequest` (2):
 
@@ -129,7 +129,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
 
 ### saplingDeleteCustomMapping
 
@@ -140,7 +140,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingDeleteCustomMappingError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingDeleteCustomMappingRequest` (2):
 
@@ -152,7 +152,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
 
 ### saplingDeleteDictionaryEntry
 
@@ -163,7 +163,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `undefined` — the operation resolves to nothing
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingDeleteDictionaryEntryError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"error4"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingDeleteDictionaryEntryRequest` (2):
 
@@ -175,7 +175,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | Type | Schema value | Source |
 | --- | --- | --- |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
 
 ### saplingGrammarCheck
 
@@ -186,7 +186,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1EditsResponseSaplingGrammarCheck`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingGrammarCheckError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"apiV1EditsResponseSaplingGrammarCheckAnyOf"` [400] `ApiV1EditsResponseSaplingGrammarCheckAnyOf` · `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"rateLimited1"` [429] `RateLimited1` · `"error3"` [500] `Error` · `"error4"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"apiV1EditsResponseSaplingGrammarCheckAnyOf"` [400] `ApiV1EditsResponseSaplingGrammarCheckAnyOf` · `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error3"` [500] `Error` · `"error4"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingGrammarCheckRequest` (1):
 
@@ -200,9 +200,9 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | `ApiV1EditsResponseSaplingGrammarCheck` | `apiV1EditsResponseSaplingGrammarCheckSchema` | `src/models/unions/api-v1-edits-response-sapling-grammar-check.ts` |
 | `ApiV1EditsResponseSaplingGrammarCheckAnyOf` | `apiV1EditsResponseSaplingGrammarCheckAnyOfSchema` | `src/models/unions/api-v1-edits-response-sapling-grammar-check-any-of.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 
 ### saplingListCustomFilters
 
@@ -212,7 +212,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ApiV1CustomFilterResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingListCustomFiltersError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingListCustomFiltersRequest` (1):
 
@@ -224,7 +224,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | --- | --- | --- |
 | `ApiV1CustomFilterResponse` | `apiV1CustomFilterResponseSchema` | `src/models/api-v1-custom-filter-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
 
 ### saplingListCustomMappings
 
@@ -234,7 +234,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ApiV1CustomMappingResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingListCustomMappingsError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingListCustomMappingsRequest` (1):
 
@@ -246,7 +246,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | --- | --- | --- |
 | `ApiV1CustomMappingResponse` | `apiV1CustomMappingResponseSchema` | `src/models/api-v1-custom-mapping-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
 
 ### saplingListDictionary
 
@@ -256,7 +256,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 - **Request body**: none — no `Content-Type` header is sent
 - **Returns**: `ApiV1DictionaryResponse[]` — a bare `application/json` array; the success type *is* the array, not a wrapper model
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingListDictionaryError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingListDictionaryRequest` (1):
 
@@ -268,7 +268,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | --- | --- | --- |
 | `ApiV1DictionaryResponse` | `apiV1DictionaryResponseSchema` | `src/models/api-v1-dictionary-response.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
 
 ### saplingRejectEdit
 
@@ -279,7 +279,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1EditsRejectResponse`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingRejectEditError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"apiV1EditsRejectResponseSaplingRejectEdit"` [400] `ApiV1EditsRejectResponseSaplingRejectEdit` · `"error"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error2"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"apiV1EditsRejectResponseSaplingRejectEditAnyOf"` [400] `ApiV1EditsRejectResponseSaplingRejectEditAnyOf` · `"error"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error2"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"error3"` [500] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingRejectEditRequest` (2):
 
@@ -292,10 +292,10 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | --- | --- | --- |
 | `ApiV1EditsRejectRequest` | `apiV1EditsRejectRequestSchema` | `src/models/api-v1-edits-reject-request.ts` |
 | `ApiV1EditsRejectResponse` | `apiV1EditsRejectResponseSchema` | `src/models/api-v1-edits-reject-response.ts` |
-| `ApiV1EditsRejectResponseSaplingRejectEdit` | `apiV1EditsRejectResponseSaplingRejectEditSchema` | `src/models/unions/api-v1-edits-reject-response-sapling-reject-edit.ts` |
+| `ApiV1EditsRejectResponseSaplingRejectEditAnyOf` | `apiV1EditsRejectResponseSaplingRejectEditAnyOfSchema` | `src/models/unions/api-v1-edits-reject-response-sapling-reject-edit-any-of.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
 
 ### saplingSpellcheck
 
@@ -306,7 +306,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 - **SDK-sent**: `header Idempotency-Key` (minted per call)
 - **Returns**: `ApiV1SpellcheckResponseSaplingSpellcheck`
 - **Error**: `SaplingError` with `kind: "api"`, an instance of `Proofreading.SaplingSpellcheckError` — **typed arms**, narrowed on `err.payload.kind`
-- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequired1"` [402] `PaymentRequired1` · `"error3"` [403] `Error` · `"payloadTooLarge1"` [413] `PayloadTooLarge1` · `"rateLimited1"` [429] `RateLimited1` · `"error4"` [500] `Error` · `"error5"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
+- **Error arms**: `"error"` [400] `Error` · `"error2"` [401] `Error` · `"paymentRequiredModel"` [402] `PaymentRequiredModel` · `"error3"` [403] `Error` · `"payloadTooLargeModel"` [413] `PayloadTooLargeModel` · `"rateLimitedModel"` [429] `RateLimitedModel` · `"error4"` [500] `Error` · `"error5"` [503] `Error` · `"undeclared"` [any other] `rawBody: ArrayBuffer`
 
 **Fields** — `Proofreading.SaplingSpellcheckRequest` (1):
 
@@ -319,7 +319,7 @@ Accessor: `client.proofreading` · Source: `src/resources/proofreading.ts` · 13
 | `ApiV1SpellcheckRequest` | `apiV1SpellcheckRequestSchema` | `src/models/api-v1-spellcheck-request.ts` |
 | `ApiV1SpellcheckResponseSaplingSpellcheck` | `apiV1SpellcheckResponseSaplingSpellcheckSchema` | `src/models/unions/api-v1-spellcheck-response-sapling-spellcheck.ts` |
 | `Error` | `errorSchema` | `src/models/error.ts` |
-| `PaymentRequired1` | `paymentRequired1Schema` | `src/models/payment-required1.ts` |
-| `PayloadTooLarge1` | `payloadTooLarge1Schema` | `src/models/payload-too-large1.ts` |
-| `RateLimited1` | `rateLimited1Schema` | `src/models/rate-limited1.ts` |
+| `PaymentRequiredModel` | `paymentRequiredModelSchema` | `src/models/payment-required-model.ts` |
+| `PayloadTooLargeModel` | `payloadTooLargeModelSchema` | `src/models/payload-too-large-model.ts` |
+| `RateLimitedModel` | `rateLimitedModelSchema` | `src/models/rate-limited-model.ts` |
 

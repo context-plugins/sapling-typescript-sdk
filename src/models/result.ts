@@ -16,6 +16,11 @@ export type Result = {
    * length-weighted score. Absent when sentence offsets are unavailable.
    */
   segments?: Segment[];
+  /**
+   * Plain-language summary: mixed when part of the text scores as AI (ai_fraction >= 0.2) or the
+   * overall score is >= 0.5 with less than 80% of the text scoring as AI. Absent if the text could
+   * not be scored.
+   */
   verdict?: Verdict;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;

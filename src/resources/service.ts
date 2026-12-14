@@ -23,7 +23,7 @@ export class Service {
   }
 
   /**
-   * sapling_liveness
+   * Liveness probe
    *
    * @remarks
    * Answers 200 while the API process is up.
@@ -56,7 +56,7 @@ export class Service {
   }
 
   /**
-   * sapling_version
+   * Server version
    *
    * @remarks
    * Release and build identifiers of the serving deployment.

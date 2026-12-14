@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { usageVariantQtdtqdSchema, type UsageVariantQtdtqd } from "./usage-variant-qtdtqd.js";
+import { usageSchema, type Usage } from "./usage.js";
 
 export type ApiV1QualityResponse = {
   /**
@@ -8,7 +8,11 @@ export type ApiV1QualityResponse = {
    * shaped exactly like the single-text response.
    */
   results?: Record<string, unknown>[];
-  usage?: UsageVariantQtdtqd;
+  /**
+   * Present only when the request sent return_usage: true. characters is the billable character
+   * count the request submitted; see the return_usage request field for the exact semantics.
+   */
+  usage?: Usage;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -16,7 +20,7 @@ export type ApiV1QualityResponse = {
 export const apiV1QualityResponseSchema: Schema<ApiV1QualityResponse> = s.object<ApiV1QualityResponse>(
   {
     results: s.optional(s.array(s.record(s.string(), s.unknown()))),
-    usage: s.optional(s.lazy(() => usageVariantQtdtqdSchema)),
+    usage: s.optional(s.lazy(() => usageSchema)),
   },
   { additionalProperties: s.json() },
 );

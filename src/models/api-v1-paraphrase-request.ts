@@ -10,6 +10,7 @@ export type ApiV1ParaphraseRequest = {
    * sent, the body key takes precedence over the header.
    */
   key?: string;
+  /** Transformation to apply. Defaults to "paraphrase". */
   mapping?: Mapping;
   /** Number of alternatives to return (default 5). */
   numResults?: number;
@@ -25,9 +26,11 @@ export type ApiV1ParaphraseRequest = {
    * @default false
    */
   returnUsage?: boolean;
+  /** Target tense. Only used with mapping="switch_tense". */
   tenseMapping?: TenseMapping;
   /** The text to process. Plain text or HTML (tags are handled server-side). */
   text: string;
+  /** Target tone. Only used with mapping="switch_tone". */
   toneMapping?: ToneMapping;
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;

@@ -1,10 +1,11 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { intervalSchema, type Interval } from "./interval.js";
+import { Interval, intervalSchema } from "./interval.js";
 
 export type ApiV1ReportingApiEndpointUsageRequest = {
   /** Window end, in days before today. @default 0 */
   endDaysBack?: number;
+  /** @default Interval.Daily */
   interval?: Interval;
   /**
    * Sapling API key. Required when no "Authorization: Bearer <key>" header is sent; when both are
@@ -31,7 +32,7 @@ export type ApiV1ReportingApiEndpointUsageRequest = {
 
 const apiV1ReportingApiEndpointUsageRequestProperties: s.Shape<ApiV1ReportingApiEndpointUsageRequest> = {
   endDaysBack: s.defaulted(s.int(), 0),
-  interval: s.optional(s.lazy(() => intervalSchema)),
+  interval: s.defaulted(intervalSchema, Interval.Daily),
   key: s.optional(s.string()),
   returnUsage: s.defaulted(s.boolean(), false),
   startDaysBack: s.defaulted(s.int(), 6),

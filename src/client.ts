@@ -16,19 +16,6 @@ import { buildServers, type Servers } from "./servers.js";
 /**
  * Operations tagged account across 2 of this provider's published API definitions:
  * api-sapling-openapi.json, sapling-openapi.json. Each path carries the servers of the definition
- * it was published in., Operations tagged analysis across 2 of this provider's published API
- * definitions: api-sapling-openapi.json, sapling-openapi.json. Each path carries the servers of the
- * definition it was published in., Operations tagged detection across 2 of this provider's
- * published API definitions: api-sapling-openapi.json, sapling-openapi.json. Each path carries the
- * servers of the definition it was published in., Operations tagged files across 2 of this
- * provider's published API definitions: api-sapling-openapi.json, sapling-openapi.json. Each path
- * carries the servers of the definition it was published in., Operations tagged generation across 2
- * of this provider's published API definitions: api-sapling-openapi.json, sapling-openapi.json.
- * Each path carries the servers of the definition it was published in., Operations tagged
- * proofreading across 2 of this provider's published API definitions: api-sapling-openapi.json,
- * sapling-openapi.json. Each path carries the servers of the definition it was published in.,
- * Operations tagged service across 2 of this provider's published API definitions:
- * api-sapling-openapi.json, sapling-openapi.json. Each path carries the servers of the definition
  * it was published in.
  */
 export class SaplingClient {

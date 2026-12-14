@@ -18,13 +18,17 @@ import {
   type ApiV1FileExtractResponse,
 } from "../models/api-v1-file-extract-response.js";
 import {
-  apiV1FileExtract400Error1Schema,
-  type ApiV1FileExtract400Error1,
-} from "../models/api-v1-file-extract400-error1.js";
+  apiV1FileExtract400ErrorSaplingExtractFileSchema,
+  type ApiV1FileExtract400ErrorSaplingExtractFile,
+} from "../models/api-v1-file-extract400-error-sapling-extract-file.js";
 import {
-  apiV1FileExtract413Error1Schema,
-  type ApiV1FileExtract413Error1,
-} from "../models/api-v1-file-extract413-error1.js";
+  apiV1FileExtract413ErrorSaplingExtractFileSchema,
+  type ApiV1FileExtract413ErrorSaplingExtractFile,
+} from "../models/api-v1-file-extract413-error-sapling-extract-file.js";
+import {
+  apiV1FileExtract429ErrorSaplingExtractFileSchema,
+  type ApiV1FileExtract429ErrorSaplingExtractFile,
+} from "../models/api-v1-file-extract429-error-sapling-extract-file.js";
 import {
   apiV1InclusiveResponseSchema,
   type ApiV1InclusiveResponse,
@@ -49,21 +53,25 @@ import {
   type ApiV1StyleguideResponse,
 } from "../models/api-v1-styleguide-response.js";
 import {
-  apiV1StyleguideRulesetsRequest1InternalSchema,
-  type ApiV1StyleguideRulesetsRequest1,
-} from "../models/api-v1-styleguide-rulesets-request1.js";
+  apiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetInternalSchema,
+  type ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset,
+} from "../models/api-v1-styleguide-rulesets-request-sapling-save-style-ruleset.js";
+import {
+  apiV1StyleguideRulesetsRequestSchema,
+  type ApiV1StyleguideRulesetsRequest,
+} from "../models/api-v1-styleguide-rulesets-request.js";
+import {
+  apiV1StyleguideRulesetsResponseSaplingListStyleRulesetsSchema,
+  type ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets,
+} from "../models/api-v1-styleguide-rulesets-response-sapling-list-style-rulesets.js";
+import {
+  apiV1StyleguideRulesetsResponseSaplingSaveStyleRulesetSchema,
+  type ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset,
+} from "../models/api-v1-styleguide-rulesets-response-sapling-save-style-ruleset.js";
 import {
   apiV1StyleguideRulesetsResponseSchema,
   type ApiV1StyleguideRulesetsResponse,
 } from "../models/api-v1-styleguide-rulesets-response.js";
-import {
-  apiV1StyleguideRulesetsResponse1Schema,
-  type ApiV1StyleguideRulesetsResponse1,
-} from "../models/api-v1-styleguide-rulesets-response1.js";
-import {
-  apiV1StyleguideRulesetsResponse2Schema,
-  type ApiV1StyleguideRulesetsResponse2,
-} from "../models/api-v1-styleguide-rulesets-response2.js";
 import {
   apiV1ThesaurusRequestSchema,
   type ApiV1ThesaurusRequest,
@@ -73,35 +81,34 @@ import {
   type ApiV1ThesaurusResponse,
 } from "../models/api-v1-thesaurus-response.js";
 import { apiV1ToneRequestSchema, type ApiV1ToneRequest } from "../models/api-v1-tone-request.js";
-import { contentTypeSchema, type ContentType } from "../models/content-type.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { payloadTooLarge1Schema, type PayloadTooLarge1 } from "../models/payload-too-large1.js";
-import { paymentRequired1Schema, type PaymentRequired1 } from "../models/payment-required1.js";
-import { rateLimited1Schema, type RateLimited1 } from "../models/rate-limited1.js";
+import { payloadTooLargeModelSchema, type PayloadTooLargeModel } from "../models/payload-too-large-model.js";
+import { paymentRequiredModelSchema, type PaymentRequiredModel } from "../models/payment-required-model.js";
+import { rateLimitedModelSchema, type RateLimitedModel } from "../models/rate-limited-model.js";
 import {
-  apiV1ClassifyRequestSaplingClassifyInternalSchema,
-  type ApiV1ClassifyRequestSaplingClassify,
-} from "../models/unions/api-v1-classify-request-sapling-classify.js";
+  apiV1ClassifyRequestSaplingClassifyOneOfInternalSchema,
+  type ApiV1ClassifyRequestSaplingClassifyOneOf,
+} from "../models/unions/api-v1-classify-request-sapling-classify-one-of.js";
 import {
-  apiV1ExtractRequestSaplingExtractInternalSchema,
-  type ApiV1ExtractRequestSaplingExtract,
-} from "../models/unions/api-v1-extract-request-sapling-extract.js";
+  apiV1ExtractRequestSaplingExtractOneOfInternalSchema,
+  type ApiV1ExtractRequestSaplingExtractOneOf,
+} from "../models/unions/api-v1-extract-request-sapling-extract-one-of.js";
 import {
-  apiV1InclusiveRequestSaplingInclusiveInternalSchema,
-  type ApiV1InclusiveRequestSaplingInclusive,
-} from "../models/unions/api-v1-inclusive-request-sapling-inclusive.js";
+  apiV1InclusiveRequestSaplingInclusiveOneOfInternalSchema,
+  type ApiV1InclusiveRequestSaplingInclusiveOneOf,
+} from "../models/unions/api-v1-inclusive-request-sapling-inclusive-one-of.js";
 import {
-  apiV1QualityRequestSaplingQualityInternalSchema,
-  type ApiV1QualityRequestSaplingQuality,
-} from "../models/unions/api-v1-quality-request-sapling-quality.js";
+  apiV1QualityRequestSaplingQualityOneOfInternalSchema,
+  type ApiV1QualityRequestSaplingQualityOneOf,
+} from "../models/unions/api-v1-quality-request-sapling-quality-one-of.js";
 import {
   apiV1SentimentResponseSaplingSentimentSchema,
   type ApiV1SentimentResponseSaplingSentiment,
 } from "../models/unions/api-v1-sentiment-response-sapling-sentiment.js";
 import {
-  apiV1StyleguideRequestSaplingStyleguideInternalSchema,
-  type ApiV1StyleguideRequestSaplingStyleguide,
-} from "../models/unions/api-v1-styleguide-request-sapling-styleguide.js";
+  apiV1StyleguideRequestSaplingStyleguideOneOfInternalSchema,
+  type ApiV1StyleguideRequestSaplingStyleguideOneOf,
+} from "../models/unions/api-v1-styleguide-request-sapling-styleguide-one-of.js";
 import {
   apiV1ToneResponseSaplingToneSchema,
   type ApiV1ToneResponseSaplingTone,
@@ -124,7 +131,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_classify
+   * Zero-shot text classification
    *
    * @remarks
    * Classify a text into a set of labels you supply — intent, topic, category, routing queue,
@@ -162,7 +169,7 @@ export class Analysis {
         body: {
           kind: "json",
           value: request.body,
-          schema: apiV1ClassifyRequestSaplingClassifyInternalSchema,
+          schema: apiV1ClassifyRequestSaplingClassifyOneOfInternalSchema,
         },
       },
       {
@@ -174,7 +181,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_delete_style_ruleset
+   * Delete a style-guide rule set
    *
    * @remarks
    * Delete a saved rule set by name. The name may be sent as a query parameter or as `name` in a
@@ -190,7 +197,7 @@ export class Analysis {
    * could not be obtained
    */
   saplingDeleteStyleRuleset(
-    request: Analysis.SaplingDeleteStyleRulesetRequest,
+    request: Analysis.SaplingDeleteStyleRulesetRequest = {},
     options?: RequestOptions,
   ): ApiPromise<ApiV1StyleguideRulesetsResponse, Analysis.SaplingDeleteStyleRulesetError> {
     return this.#rawClient.execute(
@@ -203,11 +210,12 @@ export class Analysis {
           { name: "name", value: request.name, schema: s.optional(s.string()) },
           { name: "key", value: request.key, schema: s.optional(s.string()) },
         ],
-        headers: [
-          { name: "Content-Type", value: request.contentType, schema: contentTypeSchema },
-          { name: "Idempotency-Key", value: uuid(), schema: s.string() },
-        ],
-        body: { kind: "empty" },
+        headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
+        body: {
+          kind: "json",
+          value: request.body,
+          schema: s.optional(s.lazy(() => apiV1StyleguideRulesetsRequestSchema)),
+        },
       },
       {
         success: { kind: "json", schema: apiV1StyleguideRulesetsResponseSchema },
@@ -218,7 +226,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_extract
+   * Structured data extraction
    *
    * @remarks
    * Pull structured fields out of unstructured text — invoice numbers, amounts, dates, names,
@@ -255,7 +263,11 @@ export class Analysis {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: apiV1ExtractRequestSaplingExtractInternalSchema },
+        body: {
+          kind: "json",
+          value: request.body,
+          schema: apiV1ExtractRequestSaplingExtractOneOfInternalSchema,
+        },
       },
       {
         success: { kind: "json", schema: apiV1ExtractResponseSchema },
@@ -266,7 +278,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_extract_file
+   * Extract structured fields from an uploaded document
    *
    * @remarks
    * Upload a document (.pdf, .docx, .pptx, .odt, .txt, .md, .html or .htm, up to 30MB) and extract
@@ -295,11 +307,7 @@ export class Analysis {
         auth: orAnonymous(this.#auth.bearerAuth),
         pathParams: [],
         query: [
-          {
-            name: "return_usageQuery",
-            value: request.returnUsageQuery,
-            schema: s.defaulted(s.boolean(), false),
-          },
+          { name: "return_usage", value: request.returnUsageQuery, schema: s.defaulted(s.boolean(), false) },
           { name: "key", value: request.key, schema: s.optional(s.string()) },
         ],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
@@ -326,7 +334,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_inclusive
+   * Inclusive-language check
    *
    * @remarks
    * Find non-inclusive or biased wording in a text — gendered defaults, ableist idioms, ageist
@@ -364,7 +372,7 @@ export class Analysis {
         body: {
           kind: "json",
           value: request.body,
-          schema: apiV1InclusiveRequestSaplingInclusiveInternalSchema,
+          schema: apiV1InclusiveRequestSaplingInclusiveOneOfInternalSchema,
         },
       },
       {
@@ -376,7 +384,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_list_style_rulesets
+   * List saved style-guide rule sets
    *
    * @remarks
    * Rule sets saved for this account (or the key's team), usable by name via the `ruleset` option
@@ -394,7 +402,10 @@ export class Analysis {
   saplingListStyleRulesets(
     request: Analysis.SaplingListStyleRulesetsRequest = {},
     options?: RequestOptions,
-  ): ApiPromise<ApiV1StyleguideRulesetsResponse1, Analysis.SaplingListStyleRulesetsError> {
+  ): ApiPromise<
+    ApiV1StyleguideRulesetsResponseSaplingListStyleRulesets,
+    Analysis.SaplingListStyleRulesetsError
+  > {
     return this.#rawClient.execute(
       {
         method: "GET",
@@ -408,7 +419,7 @@ export class Analysis {
         body: { kind: "empty" },
       },
       {
-        success: { kind: "json", schema: apiV1StyleguideRulesetsResponse1Schema },
+        success: { kind: "json", schema: apiV1StyleguideRulesetsResponseSaplingListStyleRulesetsSchema },
         errorFactory: Analysis.SaplingListStyleRulesetsError,
       },
       options,
@@ -416,7 +427,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_quality
+   * Writing quality score
    *
    * @remarks
    * Score the writing quality of a text from 1 (poor) to 5 (excellent). Returns score: a
@@ -450,7 +461,11 @@ export class Analysis {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: apiV1QualityRequestSaplingQualityInternalSchema },
+        body: {
+          kind: "json",
+          value: request.body,
+          schema: apiV1QualityRequestSaplingQualityOneOfInternalSchema,
+        },
       },
       {
         success: { kind: "json", schema: apiV1QualityResponseSchema },
@@ -461,7 +476,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_readability_statistics
+   * Readability statistics
    *
    * @remarks
    * Compute readability statistics for a text: grade-level readability scores, estimated reading
@@ -500,7 +515,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_save_style_ruleset
+   * Create or replace a style-guide rule set
    *
    * @remarks
    * Upsert a named rule set (names match case-insensitively). An account can hold up to 100 rule
@@ -518,7 +533,10 @@ export class Analysis {
   saplingSaveStyleRuleset(
     request: Analysis.SaplingSaveStyleRulesetRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1StyleguideRulesetsResponse2, Analysis.SaplingSaveStyleRulesetError> {
+  ): ApiPromise<
+    ApiV1StyleguideRulesetsResponseSaplingSaveStyleRuleset,
+    Analysis.SaplingSaveStyleRulesetError
+  > {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -527,10 +545,14 @@ export class Analysis {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: apiV1StyleguideRulesetsRequest1InternalSchema },
+        body: {
+          kind: "json",
+          value: request.body,
+          schema: apiV1StyleguideRulesetsRequestSaplingSaveStyleRulesetInternalSchema,
+        },
       },
       {
-        success: { kind: "json", schema: apiV1StyleguideRulesetsResponse2Schema },
+        success: { kind: "json", schema: apiV1StyleguideRulesetsResponseSaplingSaveStyleRulesetSchema },
         errorFactory: Analysis.SaplingSaveStyleRulesetError,
       },
       options,
@@ -538,7 +560,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_sentiment
+   * Sentiment analysis
    *
    * @remarks
    * Classify the sentiment of a text (positive / neutral / negative). Returns overall and
@@ -578,7 +600,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_seo
+   * SEO analysis and metadata
    *
    * @remarks
    * Analyze a page or article for on-page SEO and generate metadata. Returns stats (words,
@@ -625,7 +647,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_similar_terms
+   * Find similar terms
    *
    * @remarks
    * Nearest-neighbor terms and synonyms for a word or short phrase (the query is truncated to 100
@@ -663,7 +685,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_styleguide
+   * Check text against a style guide
    *
    * @remarks
    * Check a text for compliance with caller-supplied style rules (house style, brand voice,
@@ -700,7 +722,7 @@ export class Analysis {
         body: {
           kind: "json",
           value: request.body,
-          schema: apiV1StyleguideRequestSaplingStyleguideInternalSchema,
+          schema: apiV1StyleguideRequestSaplingStyleguideOneOfInternalSchema,
         },
       },
       {
@@ -712,7 +734,7 @@ export class Analysis {
   }
 
   /**
-   * sapling_tone
+   * Tone classification
    *
    * @remarks
    * Classify the emotional tone of a text (e.g. friendly, confident, sad, angry). Returns overall
@@ -754,16 +776,16 @@ export class Analysis {
 
 export namespace Analysis {
   export type SaplingClassifyRequest = {
-    body: ApiV1ClassifyRequestSaplingClassify;
+    body: ApiV1ClassifyRequestSaplingClassifyOneOf;
   };
 
   export class SaplingClassifyError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
@@ -772,9 +794,9 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingClassifyError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },
@@ -786,7 +808,7 @@ export namespace Analysis {
     name?: string;
     /** Sapling API key, as an alternative to the "Authorization: Bearer <key>" header. */
     key?: string;
-    contentType: ContentType;
+    body?: ApiV1StyleguideRulesetsRequest;
   };
 
   export class SaplingDeleteStyleRulesetError extends ApiError {
@@ -795,7 +817,7 @@ export namespace Analysis {
       | Declared<"error2", Error>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error5", Error>
       | Undeclared;
 
@@ -804,22 +826,22 @@ export namespace Analysis {
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 404, kind: "error4", decode: { kind: "json", schema: errorSchema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error5", decode: { kind: "json", schema: errorSchema } },
     ];
   }
 
   export type SaplingExtractRequest = {
-    body: ApiV1ExtractRequestSaplingExtract;
+    body: ApiV1ExtractRequestSaplingExtractOneOf;
   };
 
   export class SaplingExtractError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
@@ -828,9 +850,9 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingExtractError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },
@@ -867,12 +889,12 @@ export namespace Analysis {
 
   export class SaplingExtractFileError extends ApiError {
     declare readonly payload:
-      | Declared<"apiV1FileExtract400Error1", ApiV1FileExtract400Error1>
+      | Declared<"apiV1FileExtract400ErrorSaplingExtractFile", ApiV1FileExtract400ErrorSaplingExtractFile>
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
-      | Declared<"apiV1FileExtract413Error1", ApiV1FileExtract413Error1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"apiV1FileExtract413ErrorSaplingExtractFile", ApiV1FileExtract413ErrorSaplingExtractFile>
+      | Declared<"apiV1FileExtract429ErrorSaplingExtractFile", ApiV1FileExtract429ErrorSaplingExtractFile>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -880,34 +902,38 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingExtractFileError> = [
       {
         on: 400,
-        kind: "apiV1FileExtract400Error1",
-        decode: { kind: "json", schema: apiV1FileExtract400Error1Schema },
+        kind: "apiV1FileExtract400ErrorSaplingExtractFile",
+        decode: { kind: "json", schema: apiV1FileExtract400ErrorSaplingExtractFileSchema },
       },
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
       {
         on: 413,
-        kind: "apiV1FileExtract413Error1",
-        decode: { kind: "json", schema: apiV1FileExtract413Error1Schema },
+        kind: "apiV1FileExtract413ErrorSaplingExtractFile",
+        decode: { kind: "json", schema: apiV1FileExtract413ErrorSaplingExtractFileSchema },
       },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      {
+        on: 429,
+        kind: "apiV1FileExtract429ErrorSaplingExtractFile",
+        decode: { kind: "json", schema: apiV1FileExtract429ErrorSaplingExtractFileSchema },
+      },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
 
   export type SaplingInclusiveRequest = {
-    body: ApiV1InclusiveRequestSaplingInclusive;
+    body: ApiV1InclusiveRequestSaplingInclusiveOneOf;
   };
 
   export class SaplingInclusiveError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
@@ -916,9 +942,9 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingInclusiveError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },
@@ -934,29 +960,29 @@ export namespace Analysis {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingListStyleRulesetsError> = [
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
     ];
   }
 
   export type SaplingQualityRequest = {
-    body: ApiV1QualityRequestSaplingQuality;
+    body: ApiV1QualityRequestSaplingQualityOneOf;
   };
 
   export class SaplingQualityError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
@@ -965,9 +991,9 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingQualityError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },
@@ -982,8 +1008,8 @@ export namespace Analysis {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -991,15 +1017,15 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingReadabilityStatisticsError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
 
   export type SaplingSaveStyleRulesetRequest = {
-    body: ApiV1StyleguideRulesetsRequest1;
+    body: ApiV1StyleguideRulesetsRequestSaplingSaveStyleRuleset;
   };
 
   export class SaplingSaveStyleRulesetError extends ApiError {
@@ -1007,8 +1033,8 @@ export namespace Analysis {
       | Declared<"error", Error>
       | Declared<"error2", Error>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error4", Error>
       | Undeclared;
 
@@ -1016,8 +1042,8 @@ export namespace Analysis {
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -1030,9 +1056,9 @@ export namespace Analysis {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -1040,9 +1066,9 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingSentimentError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -1056,9 +1082,9 @@ export namespace Analysis {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
@@ -1067,9 +1093,9 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingSeoError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },
@@ -1084,9 +1110,9 @@ export namespace Analysis {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
       | Undeclared;
@@ -1094,26 +1120,26 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingSimilarTermsError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error5", decode: { kind: "json", schema: errorSchema } },
     ];
   }
 
   export type SaplingStyleguideRequest = {
-    body: ApiV1StyleguideRequestSaplingStyleguide;
+    body: ApiV1StyleguideRequestSaplingStyleguideOneOf;
   };
 
   export class SaplingStyleguideError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
       | Declared<"error6", Error>
@@ -1122,10 +1148,10 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingStyleguideError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 404, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error5", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error6", decode: { kind: "json", schema: errorSchema } },
@@ -1140,9 +1166,9 @@ export namespace Analysis {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -1150,9 +1176,9 @@ export namespace Analysis {
     static readonly errors: ErrorDecoders<SaplingToneError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];

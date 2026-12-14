@@ -1,6 +1,6 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { type11Schema, type Type11 } from "./type11.js";
+import { typeApiV1PiiRequestSchema, type TypeApiV1PiiRequest } from "./type-api-v1-pii-request.js";
 
 export type ApiV1PiiRequest = {
   /**
@@ -34,7 +34,7 @@ export type ApiV1PiiRequest = {
    * Restrict detection to these PII types. Defaults to all deterministic types; person,
    * organization, and location run only when listed here explicitly.
    */
-  types?: Type11[];
+  types?: TypeApiV1PiiRequest[];
   /** Properties the service sent or accepts beyond those declared. */
   additionalProperties?: Record<string, JsonValue>;
 };
@@ -45,7 +45,7 @@ export const apiV1PiiRequestSchema: Schema<ApiV1PiiRequest> = s.object<ApiV1PiiR
     redact: s.optional(s.boolean()),
     returnUsage: s.defaulted(s.boolean(), false),
     text: s.string(),
-    types: s.optional(s.array(s.lazy(() => type11Schema))),
+    types: s.optional(s.array(s.lazy(() => typeApiV1PiiRequestSchema))),
     _keysMap: {
       returnUsage: "return_usage",
     },

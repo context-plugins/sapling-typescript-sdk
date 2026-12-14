@@ -12,37 +12,37 @@ import {
   type ApiV1CustomFilterRequest,
 } from "../models/api-v1-custom-filter-request.js";
 import {
+  apiV1CustomFilterResponseSaplingAddCustomFilterSchema,
+  type ApiV1CustomFilterResponseSaplingAddCustomFilter,
+} from "../models/api-v1-custom-filter-response-sapling-add-custom-filter.js";
+import {
   apiV1CustomFilterResponseSchema,
   type ApiV1CustomFilterResponse,
 } from "../models/api-v1-custom-filter-response.js";
-import {
-  apiV1CustomFilterResponse1Schema,
-  type ApiV1CustomFilterResponse1,
-} from "../models/api-v1-custom-filter-response1.js";
 import {
   apiV1CustomMappingRequestSchema,
   type ApiV1CustomMappingRequest,
 } from "../models/api-v1-custom-mapping-request.js";
 import {
+  apiV1CustomMappingResponseSaplingAddCustomMappingSchema,
+  type ApiV1CustomMappingResponseSaplingAddCustomMapping,
+} from "../models/api-v1-custom-mapping-response-sapling-add-custom-mapping.js";
+import {
   apiV1CustomMappingResponseSchema,
   type ApiV1CustomMappingResponse,
 } from "../models/api-v1-custom-mapping-response.js";
-import {
-  apiV1CustomMappingResponse1Schema,
-  type ApiV1CustomMappingResponse1,
-} from "../models/api-v1-custom-mapping-response1.js";
 import {
   apiV1DictionaryRequestSchema,
   type ApiV1DictionaryRequest,
 } from "../models/api-v1-dictionary-request.js";
 import {
+  apiV1DictionaryResponseSaplingAddDictionaryEntrySchema,
+  type ApiV1DictionaryResponseSaplingAddDictionaryEntry,
+} from "../models/api-v1-dictionary-response-sapling-add-dictionary-entry.js";
+import {
   apiV1DictionaryResponseSchema,
   type ApiV1DictionaryResponse,
 } from "../models/api-v1-dictionary-response.js";
-import {
-  apiV1DictionaryResponse1Schema,
-  type ApiV1DictionaryResponse1,
-} from "../models/api-v1-dictionary-response1.js";
 import {
   apiV1EditsAcceptRequestInternalSchema,
   type ApiV1EditsAcceptRequest,
@@ -65,17 +65,17 @@ import {
   type ApiV1SpellcheckRequest,
 } from "../models/api-v1-spellcheck-request.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { payloadTooLarge1Schema, type PayloadTooLarge1 } from "../models/payload-too-large1.js";
-import { paymentRequired1Schema, type PaymentRequired1 } from "../models/payment-required1.js";
-import { rateLimited1Schema, type RateLimited1 } from "../models/rate-limited1.js";
+import { payloadTooLargeModelSchema, type PayloadTooLargeModel } from "../models/payload-too-large-model.js";
+import { paymentRequiredModelSchema, type PaymentRequiredModel } from "../models/payment-required-model.js";
+import { rateLimitedModelSchema, type RateLimitedModel } from "../models/rate-limited-model.js";
 import {
-  apiV1EditsAcceptResponseSaplingAcceptEditSchema,
-  type ApiV1EditsAcceptResponseSaplingAcceptEdit,
-} from "../models/unions/api-v1-edits-accept-response-sapling-accept-edit.js";
+  apiV1EditsAcceptResponseSaplingAcceptEditAnyOfSchema,
+  type ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf,
+} from "../models/unions/api-v1-edits-accept-response-sapling-accept-edit-any-of.js";
 import {
-  apiV1EditsRejectResponseSaplingRejectEditSchema,
-  type ApiV1EditsRejectResponseSaplingRejectEdit,
-} from "../models/unions/api-v1-edits-reject-response-sapling-reject-edit.js";
+  apiV1EditsRejectResponseSaplingRejectEditAnyOfSchema,
+  type ApiV1EditsRejectResponseSaplingRejectEditAnyOf,
+} from "../models/unions/api-v1-edits-reject-response-sapling-reject-edit-any-of.js";
 import {
   apiV1EditsResponseSaplingGrammarCheckAnyOfSchema,
   type ApiV1EditsResponseSaplingGrammarCheckAnyOf,
@@ -105,7 +105,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_accept_edit
+   * Record an accepted edit
    *
    * @remarks
    * Report that the user accepted a suggestion returned by /api/v1/edits or /api/v1/spellcheck.
@@ -144,7 +144,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_add_custom_filter
+   * Add a custom filter
    *
    * @remarks
    * Suppress suggestions that change `inp` into `out`. Note the request keys are `inp`/`out` while
@@ -162,7 +162,7 @@ export class Proofreading {
   saplingAddCustomFilter(
     request: Proofreading.SaplingAddCustomFilterRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1CustomFilterResponse1, Proofreading.SaplingAddCustomFilterError> {
+  ): ApiPromise<ApiV1CustomFilterResponseSaplingAddCustomFilter, Proofreading.SaplingAddCustomFilterError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -174,7 +174,7 @@ export class Proofreading {
         body: { kind: "json", value: request.body, schema: apiV1CustomFilterRequestSchema },
       },
       {
-        success: { kind: "json", schema: apiV1CustomFilterResponse1Schema },
+        success: { kind: "json", schema: apiV1CustomFilterResponseSaplingAddCustomFilterSchema },
         errorFactory: Proofreading.SaplingAddCustomFilterError,
       },
       options,
@@ -182,7 +182,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_add_custom_mapping
+   * Add a custom mapping
    *
    * @remarks
    * Suggest `mapping` whenever `entry` appears in checked text.
@@ -199,7 +199,10 @@ export class Proofreading {
   saplingAddCustomMapping(
     request: Proofreading.SaplingAddCustomMappingRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1CustomMappingResponse1, Proofreading.SaplingAddCustomMappingError> {
+  ): ApiPromise<
+    ApiV1CustomMappingResponseSaplingAddCustomMapping,
+    Proofreading.SaplingAddCustomMappingError
+  > {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -211,7 +214,7 @@ export class Proofreading {
         body: { kind: "json", value: request.body, schema: apiV1CustomMappingRequestSchema },
       },
       {
-        success: { kind: "json", schema: apiV1CustomMappingResponse1Schema },
+        success: { kind: "json", schema: apiV1CustomMappingResponseSaplingAddCustomMappingSchema },
         errorFactory: Proofreading.SaplingAddCustomMappingError,
       },
       options,
@@ -219,7 +222,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_add_dictionary_entry
+   * Add a custom dictionary entry
    *
    * @remarks
    * Add a word the grammar and spelling checkers should accept.
@@ -236,7 +239,10 @@ export class Proofreading {
   saplingAddDictionaryEntry(
     request: Proofreading.SaplingAddDictionaryEntryRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1DictionaryResponse1, Proofreading.SaplingAddDictionaryEntryError> {
+  ): ApiPromise<
+    ApiV1DictionaryResponseSaplingAddDictionaryEntry,
+    Proofreading.SaplingAddDictionaryEntryError
+  > {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -248,7 +254,7 @@ export class Proofreading {
         body: { kind: "json", value: request.body, schema: apiV1DictionaryRequestSchema },
       },
       {
-        success: { kind: "json", schema: apiV1DictionaryResponse1Schema },
+        success: { kind: "json", schema: apiV1DictionaryResponseSaplingAddDictionaryEntrySchema },
         errorFactory: Proofreading.SaplingAddDictionaryEntryError,
       },
       options,
@@ -256,7 +262,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_delete_custom_filter
+   * Delete a custom filter
    *
    * @remarks
    * Remove a filter by the `id` returned when listing or adding it.
@@ -295,7 +301,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_delete_custom_mapping
+   * Delete a custom mapping
    *
    * @remarks
    * Remove a mapping by the `id` returned when listing or adding it.
@@ -334,7 +340,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_delete_dictionary_entry
+   * Delete a custom dictionary entry
    *
    * @remarks
    * Remove an entry by the `id` returned when listing or adding it.
@@ -373,7 +379,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_grammar_check
+   * Grammar and spelling check
    *
    * @remarks
    * Check text for grammar, spelling, and style issues. Returns a list of suggested edits, each
@@ -420,7 +426,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_list_custom_filters
+   * List custom filters
    *
    * @remarks
    * Rules that suppress a specific suggestion (input -> output) from /api/v1/edits.
@@ -459,7 +465,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_list_custom_mappings
+   * List custom mappings
    *
    * @remarks
    * Custom replacement rules (entry -> mapping) applied as suggestions by /api/v1/edits.
@@ -498,7 +504,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_list_dictionary
+   * List custom dictionary entries
    *
    * @remarks
    * Words the grammar and spelling checkers accept as correct for this account. Returns a bare JSON
@@ -538,7 +544,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_reject_edit
+   * Record a rejected edit
    *
    * @remarks
    * Report that the user rejected a suggestion returned by /api/v1/edits or /api/v1/spellcheck;
@@ -577,7 +583,7 @@ export class Proofreading {
   }
 
   /**
-   * sapling_spellcheck
+   * Spelling-only check
    *
    * @remarks
    * Check text for spelling errors only (no grammar or style suggestions). Returns edits in the
@@ -629,24 +635,27 @@ export namespace Proofreading {
 
   export class SaplingAcceptEditError extends ApiError {
     declare readonly payload:
-      | Declared<"apiV1EditsAcceptResponseSaplingAcceptEdit", ApiV1EditsAcceptResponseSaplingAcceptEdit>
+      | Declared<
+          "apiV1EditsAcceptResponseSaplingAcceptEditAnyOf",
+          ApiV1EditsAcceptResponseSaplingAcceptEditAnyOf
+        >
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error3", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingAcceptEditError> = [
       {
         on: 400,
-        kind: "apiV1EditsAcceptResponseSaplingAcceptEdit",
-        decode: { kind: "json", schema: apiV1EditsAcceptResponseSaplingAcceptEditSchema },
+        kind: "apiV1EditsAcceptResponseSaplingAcceptEditAnyOf",
+        decode: { kind: "json", schema: apiV1EditsAcceptResponseSaplingAcceptEditAnyOfSchema },
       },
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -659,18 +668,18 @@ export namespace Proofreading {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error4", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingAddCustomFilterError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -683,18 +692,18 @@ export namespace Proofreading {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error4", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingAddCustomMappingError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -707,18 +716,18 @@ export namespace Proofreading {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error4", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingAddDictionaryEntryError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -734,7 +743,7 @@ export namespace Proofreading {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -742,7 +751,7 @@ export namespace Proofreading {
     static readonly errors: ErrorDecoders<SaplingDeleteCustomFilterError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -759,7 +768,7 @@ export namespace Proofreading {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -767,7 +776,7 @@ export namespace Proofreading {
     static readonly errors: ErrorDecoders<SaplingDeleteCustomMappingError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -784,7 +793,7 @@ export namespace Proofreading {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -792,7 +801,7 @@ export namespace Proofreading {
     static readonly errors: ErrorDecoders<SaplingDeleteDictionaryEntryError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -806,10 +815,10 @@ export namespace Proofreading {
     declare readonly payload:
       | Declared<"apiV1EditsResponseSaplingGrammarCheckAnyOf", ApiV1EditsResponseSaplingGrammarCheckAnyOf>
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -821,10 +830,10 @@ export namespace Proofreading {
         decode: { kind: "json", schema: apiV1EditsResponseSaplingGrammarCheckAnyOfSchema },
       },
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -838,14 +847,14 @@ export namespace Proofreading {
   export class SaplingListCustomFiltersError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
       | Declared<"error3", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingListCustomFiltersError> = [
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -859,14 +868,14 @@ export namespace Proofreading {
   export class SaplingListCustomMappingsError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
       | Declared<"error3", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingListCustomMappingsError> = [
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -880,14 +889,14 @@ export namespace Proofreading {
   export class SaplingListDictionaryError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
       | Declared<"error3", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingListDictionaryError> = [
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -901,24 +910,27 @@ export namespace Proofreading {
 
   export class SaplingRejectEditError extends ApiError {
     declare readonly payload:
-      | Declared<"apiV1EditsRejectResponseSaplingRejectEdit", ApiV1EditsRejectResponseSaplingRejectEdit>
+      | Declared<
+          "apiV1EditsRejectResponseSaplingRejectEditAnyOf",
+          ApiV1EditsRejectResponseSaplingRejectEditAnyOf
+        >
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error3", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingRejectEditError> = [
       {
         on: 400,
-        kind: "apiV1EditsRejectResponseSaplingRejectEdit",
-        decode: { kind: "json", schema: apiV1EditsRejectResponseSaplingRejectEditSchema },
+        kind: "apiV1EditsRejectResponseSaplingRejectEditAnyOf",
+        decode: { kind: "json", schema: apiV1EditsRejectResponseSaplingRejectEditAnyOfSchema },
       },
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
     ];
   }
@@ -931,10 +943,10 @@ export namespace Proofreading {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
       | Undeclared;
@@ -942,10 +954,10 @@ export namespace Proofreading {
     static readonly errors: ErrorDecoders<SaplingSpellcheckError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },
     ];

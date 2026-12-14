@@ -1,6 +1,9 @@
 import * as s from "../core/validation/index.js";
 import type { JsonValue, Schema } from "../core/validation/schema.js";
-import { length1Schema, type Length1 } from "./length1.js";
+import {
+  lengthApiV1SummarizeRequestSchema,
+  type LengthApiV1SummarizeRequest,
+} from "./length-api-v1-summarize-request.js";
 
 export type ApiV1SummarizeRequest = {
   /**
@@ -8,7 +11,11 @@ export type ApiV1SummarizeRequest = {
    * sent, the body key takes precedence over the header.
    */
   key?: string;
-  length?: Length1;
+  /**
+   * Target summary size: "short" (1-2 sentences), "medium" (one paragraph, the default) or "long"
+   * (a few short paragraphs).
+   */
+  length?: LengthApiV1SummarizeRequest;
   /**
    * When true, a successful JSON-object response additionally carries "usage": {"characters": <n>}
    * — the billable character count this request submitted (0 for unbilled requests; the 2.5x
@@ -36,7 +43,7 @@ export type ApiV1SummarizeRequest = {
 
 const apiV1SummarizeRequestProperties: s.Shape<ApiV1SummarizeRequest> = {
   key: s.optional(s.string()),
-  length: s.optional(s.lazy(() => length1Schema)),
+  length: s.optional(s.lazy(() => lengthApiV1SummarizeRequestSchema)),
   returnUsage: s.defaulted(s.boolean(), false),
   text: s.string(),
   texts: s.optional(s.array(s.string())),

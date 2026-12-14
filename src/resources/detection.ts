@@ -13,38 +13,57 @@ import {
   type ApiV1AidetectResponse,
 } from "../models/api-v1-aidetect-response.js";
 import {
-  apiV1ClassifyResponseSchema,
-  type ApiV1ClassifyResponse,
-} from "../models/api-v1-classify-response.js";
-import {
   apiV1DocxAidetectResponseSchema,
   type ApiV1DocxAidetectResponse,
 } from "../models/api-v1-docx-aidetect-response.js";
+import {
+  apiV1DocxAidetect400ErrorSaplingAidetectDocxSchema,
+  type ApiV1DocxAidetect400ErrorSaplingAidetectDocx,
+} from "../models/api-v1-docx-aidetect400-error-sapling-aidetect-docx.js";
+import {
+  apiV1DocxAidetect413ErrorSaplingAidetectDocxSchema,
+  type ApiV1DocxAidetect413ErrorSaplingAidetectDocx,
+} from "../models/api-v1-docx-aidetect413-error-sapling-aidetect-docx.js";
 import {
   apiV1FileAidetectResponseSchema,
   type ApiV1FileAidetectResponse,
 } from "../models/api-v1-file-aidetect-response.js";
 import {
-  apiV1FileExtract413Error1Schema,
-  type ApiV1FileExtract413Error1,
-} from "../models/api-v1-file-extract413-error1.js";
+  apiV1FileAidetect400ErrorSaplingAidetectFileSchema,
+  type ApiV1FileAidetect400ErrorSaplingAidetectFile,
+} from "../models/api-v1-file-aidetect400-error-sapling-aidetect-file.js";
+import {
+  apiV1FileAidetect413ErrorSaplingAidetectFileSchema,
+  type ApiV1FileAidetect413ErrorSaplingAidetectFile,
+} from "../models/api-v1-file-aidetect413-error-sapling-aidetect-file.js";
+import {
+  apiV1LangdetectResponseSchema,
+  type ApiV1LangdetectResponse,
+} from "../models/api-v1-langdetect-response.js";
+import { apiV1NerResponseSchema, type ApiV1NerResponse } from "../models/api-v1-ner-response.js";
 import {
   apiV1PdfAidetectResponseSchema,
   type ApiV1PdfAidetectResponse,
 } from "../models/api-v1-pdf-aidetect-response.js";
+import {
+  apiV1PdfAidetect400ErrorSaplingAidetectPdfSchema,
+  type ApiV1PdfAidetect400ErrorSaplingAidetectPdf,
+} from "../models/api-v1-pdf-aidetect400-error-sapling-aidetect-pdf.js";
+import {
+  apiV1PdfAidetect413ErrorSaplingAidetectPdfSchema,
+  type ApiV1PdfAidetect413ErrorSaplingAidetectPdf,
+} from "../models/api-v1-pdf-aidetect413-error-sapling-aidetect-pdf.js";
 import { apiV1PiiRequestSchema, type ApiV1PiiRequest } from "../models/api-v1-pii-request.js";
+import { apiV1PiiResponseSchema, type ApiV1PiiResponse } from "../models/api-v1-pii-response.js";
+import {
+  apiV1ProfanityRequestSchema,
+  type ApiV1ProfanityRequest,
+} from "../models/api-v1-profanity-request.js";
 import {
   apiV1ProfanityResponseSchema,
   type ApiV1ProfanityResponse,
 } from "../models/api-v1-profanity-response.js";
-import {
-  apiV1SentimentRequestSchema,
-  type ApiV1SentimentRequest,
-} from "../models/api-v1-sentiment-request.js";
-import {
-  apiV1SentimentResponseSchema,
-  type ApiV1SentimentResponse,
-} from "../models/api-v1-sentiment-response.js";
+import { apiV1SafetyResponseSchema, type ApiV1SafetyResponse } from "../models/api-v1-safety-response.js";
 import {
   apiV1UrlAidetectRequestInternalSchema,
   type ApiV1UrlAidetectRequest,
@@ -54,25 +73,25 @@ import {
   type ApiV1UrlAidetectResponse,
 } from "../models/api-v1-url-aidetect-response.js";
 import { errorSchema, type Error } from "../models/error.js";
-import { payloadTooLarge1Schema, type PayloadTooLarge1 } from "../models/payload-too-large1.js";
-import { paymentRequired1Schema, type PaymentRequired1 } from "../models/payment-required1.js";
-import { rateLimited1Schema, type RateLimited1 } from "../models/rate-limited1.js";
+import { payloadTooLargeModelSchema, type PayloadTooLargeModel } from "../models/payload-too-large-model.js";
+import { paymentRequiredModelSchema, type PaymentRequiredModel } from "../models/payment-required-model.js";
+import { rateLimitedModelSchema, type RateLimitedModel } from "../models/rate-limited-model.js";
 import {
-  apiV1AidetectRequestSaplingAiDetectInternalSchema,
-  type ApiV1AidetectRequestSaplingAiDetect,
-} from "../models/unions/api-v1-aidetect-request-sapling-ai-detect.js";
+  apiV1AidetectRequestSaplingAiDetectOneOfInternalSchema,
+  type ApiV1AidetectRequestSaplingAiDetectOneOf,
+} from "../models/unions/api-v1-aidetect-request-sapling-ai-detect-one-of.js";
 import {
-  apiV1LangdetectRequestSaplingDetectLanguageInternalSchema,
-  type ApiV1LangdetectRequestSaplingDetectLanguage,
-} from "../models/unions/api-v1-langdetect-request-sapling-detect-language.js";
+  apiV1LangdetectRequestSaplingDetectLanguageOneOfInternalSchema,
+  type ApiV1LangdetectRequestSaplingDetectLanguageOneOf,
+} from "../models/unions/api-v1-langdetect-request-sapling-detect-language-one-of.js";
 import {
-  apiV1NerRequestSaplingNerInternalSchema,
-  type ApiV1NerRequestSaplingNer,
-} from "../models/unions/api-v1-ner-request-sapling-ner.js";
+  apiV1NerRequestSaplingNerOneOfInternalSchema,
+  type ApiV1NerRequestSaplingNerOneOf,
+} from "../models/unions/api-v1-ner-request-sapling-ner-one-of.js";
 import {
-  apiV1SafetyRequestSaplingSafetyInternalSchema,
-  type ApiV1SafetyRequestSaplingSafety,
-} from "../models/unions/api-v1-safety-request-sapling-safety.js";
+  apiV1SafetyRequestSaplingSafetyOneOfInternalSchema,
+  type ApiV1SafetyRequestSaplingSafetyOneOf,
+} from "../models/unions/api-v1-safety-request-sapling-safety-one-of.js";
 import type { Servers } from "../servers.js";
 
 /**
@@ -90,7 +109,7 @@ export class Detection {
   }
 
   /**
-   * sapling_ai_detect
+   * AI-generated text detection
    *
    * @remarks
    * Score how likely a text is to be AI-generated. Returns an overall score between 0 (likely
@@ -131,7 +150,7 @@ export class Detection {
         body: {
           kind: "json",
           value: request.body,
-          schema: apiV1AidetectRequestSaplingAiDetectInternalSchema,
+          schema: apiV1AidetectRequestSaplingAiDetectOneOfInternalSchema,
         },
       },
       {
@@ -143,7 +162,7 @@ export class Detection {
   }
 
   /**
-   * sapling_ai_detect_url
+   * AI-generated text detection for a web page
    *
    * @remarks
    * Fetch a public web page (or a linked .pdf, .docx, .pptx, .odt, .txt or .md document) and score
@@ -191,7 +210,7 @@ export class Detection {
   }
 
   /**
-   * sapling_aidetect_docx
+   * Detect AI-generated text in a Word document
    *
    * @remarks
    * Upload a .docx; its extracted text (first 200,000 characters) is scored like /api/v1/aidetect
@@ -217,11 +236,7 @@ export class Detection {
         auth: orAnonymous(this.#auth.bearerAuth),
         pathParams: [],
         query: [
-          {
-            name: "return_usageQuery",
-            value: request.returnUsageQuery,
-            schema: s.defaulted(s.boolean(), false),
-          },
+          { name: "return_usage", value: request.returnUsageQuery, schema: s.defaulted(s.boolean(), false) },
           { name: "key", value: request.key, schema: s.optional(s.string()) },
         ],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
@@ -248,7 +263,7 @@ export class Detection {
   }
 
   /**
-   * sapling_aidetect_file
+   * Detect AI-generated text in an uploaded document
    *
    * @remarks
    * Upload a document (.pdf, .docx, .pptx, .odt, .txt, .md, .html or .htm, chosen by file
@@ -277,11 +292,7 @@ export class Detection {
         auth: orAnonymous(this.#auth.bearerAuth),
         pathParams: [],
         query: [
-          {
-            name: "return_usageQuery",
-            value: request.returnUsageQuery,
-            schema: s.defaulted(s.boolean(), false),
-          },
+          { name: "return_usage", value: request.returnUsageQuery, schema: s.defaulted(s.boolean(), false) },
           { name: "key", value: request.key, schema: s.optional(s.string()) },
         ],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
@@ -308,7 +319,7 @@ export class Detection {
   }
 
   /**
-   * sapling_aidetect_pdf
+   * Detect AI-generated text in a PDF
    *
    * @remarks
    * Upload a PDF; its extracted text (first 200,000 characters) is scored like /api/v1/aidetect
@@ -334,11 +345,7 @@ export class Detection {
         auth: orAnonymous(this.#auth.bearerAuth),
         pathParams: [],
         query: [
-          {
-            name: "return_usageQuery",
-            value: request.returnUsageQuery,
-            schema: s.defaulted(s.boolean(), false),
-          },
+          { name: "return_usage", value: request.returnUsageQuery, schema: s.defaulted(s.boolean(), false) },
           { name: "key", value: request.key, schema: s.optional(s.string()) },
         ],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
@@ -365,7 +372,7 @@ export class Detection {
   }
 
   /**
-   * sapling_detect_language
+   * Language detection
    *
    * @remarks
    * Detect the language a text is written in. Returns an ISO 639-1 code, a confidence value,
@@ -387,7 +394,7 @@ export class Detection {
   saplingDetectLanguage(
     request: Detection.SaplingDetectLanguageRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1ClassifyResponse, Detection.SaplingDetectLanguageError> {
+  ): ApiPromise<ApiV1LangdetectResponse, Detection.SaplingDetectLanguageError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -399,11 +406,11 @@ export class Detection {
         body: {
           kind: "json",
           value: request.body,
-          schema: apiV1LangdetectRequestSaplingDetectLanguageInternalSchema,
+          schema: apiV1LangdetectRequestSaplingDetectLanguageOneOfInternalSchema,
         },
       },
       {
-        success: { kind: "json", schema: apiV1ClassifyResponseSchema },
+        success: { kind: "json", schema: apiV1LangdetectResponseSchema },
         errorFactory: Detection.SaplingDetectLanguageError,
       },
       options,
@@ -411,7 +418,7 @@ export class Detection {
   }
 
   /**
-   * sapling_detect_pii
+   * PII detection and redaction
    *
    * @remarks
    * Detect personally identifiable information (emails, phone numbers, US SSNs, credit card
@@ -436,7 +443,7 @@ export class Detection {
   saplingDetectPii(
     request: Detection.SaplingDetectPiiRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1SentimentResponse, Detection.SaplingDetectPiiError> {
+  ): ApiPromise<ApiV1PiiResponse, Detection.SaplingDetectPiiError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -448,7 +455,7 @@ export class Detection {
         body: { kind: "json", value: request.body, schema: apiV1PiiRequestSchema },
       },
       {
-        success: { kind: "json", schema: apiV1SentimentResponseSchema },
+        success: { kind: "json", schema: apiV1PiiResponseSchema },
         errorFactory: Detection.SaplingDetectPiiError,
       },
       options,
@@ -456,7 +463,7 @@ export class Detection {
   }
 
   /**
-   * sapling_ner
+   * Named-entity recognition
    *
    * @remarks
    * Find named entities in a text — people, organizations, locations, dates, times, money amounts,
@@ -482,7 +489,7 @@ export class Detection {
   saplingNer(
     request: Detection.SaplingNerRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1ClassifyResponse, Detection.SaplingNerError> {
+  ): ApiPromise<ApiV1NerResponse, Detection.SaplingNerError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -491,10 +498,10 @@ export class Detection {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: apiV1NerRequestSaplingNerInternalSchema },
+        body: { kind: "json", value: request.body, schema: apiV1NerRequestSaplingNerOneOfInternalSchema },
       },
       {
-        success: { kind: "json", schema: apiV1ClassifyResponseSchema },
+        success: { kind: "json", schema: apiV1NerResponseSchema },
         errorFactory: Detection.SaplingNerError,
       },
       options,
@@ -502,7 +509,7 @@ export class Detection {
   }
 
   /**
-   * sapling_profanity
+   * Flag profanity
    *
    * @remarks
    * Split text on whitespace and label each token 1 (profane) or 0. Not billed.
@@ -528,7 +535,7 @@ export class Detection {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: apiV1SentimentRequestSchema },
+        body: { kind: "json", value: request.body, schema: apiV1ProfanityRequestSchema },
       },
       {
         success: { kind: "json", schema: apiV1ProfanityResponseSchema },
@@ -539,7 +546,7 @@ export class Detection {
   }
 
   /**
-   * sapling_safety
+   * Content safety check
    *
    * @remarks
    * Score a text for unsafe content across seven categories — toxicity, profanity, harassment,
@@ -564,7 +571,7 @@ export class Detection {
   saplingSafety(
     request: Detection.SaplingSafetyRequest,
     options?: RequestOptions,
-  ): ApiPromise<ApiV1ClassifyResponse, Detection.SaplingSafetyError> {
+  ): ApiPromise<ApiV1SafetyResponse, Detection.SaplingSafetyError> {
     return this.#rawClient.execute(
       {
         method: "POST",
@@ -573,10 +580,14 @@ export class Detection {
         pathParams: [],
         query: [],
         headers: [{ name: "Idempotency-Key", value: uuid(), schema: s.string() }],
-        body: { kind: "json", value: request.body, schema: apiV1SafetyRequestSaplingSafetyInternalSchema },
+        body: {
+          kind: "json",
+          value: request.body,
+          schema: apiV1SafetyRequestSaplingSafetyOneOfInternalSchema,
+        },
       },
       {
-        success: { kind: "json", schema: apiV1ClassifyResponseSchema },
+        success: { kind: "json", schema: apiV1SafetyResponseSchema },
         errorFactory: Detection.SaplingSafetyError,
       },
       options,
@@ -586,16 +597,16 @@ export class Detection {
 
 export namespace Detection {
   export type SaplingAiDetectRequest = {
-    body: ApiV1AidetectRequestSaplingAiDetect;
+    body: ApiV1AidetectRequestSaplingAiDetectOneOf;
   };
 
   export class SaplingAiDetectError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -603,9 +614,9 @@ export namespace Detection {
     static readonly errors: ErrorDecoders<SaplingAiDetectError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -619,10 +630,10 @@ export namespace Detection {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
       | Declared<"error3", Error>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
       | Declared<"error6", Error>
@@ -631,10 +642,10 @@ export namespace Detection {
     static readonly errors: ErrorDecoders<SaplingAiDetectUrlError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
       { on: 422, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error5", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error6", decode: { kind: "json", schema: errorSchema } },
@@ -670,11 +681,11 @@ export namespace Detection {
 
   export class SaplingAidetectDocxError extends ApiError {
     declare readonly payload:
-      | Declared<"apiV1FileExtract413Error1", ApiV1FileExtract413Error1>
+      | Declared<"apiV1DocxAidetect400ErrorSaplingAidetectDocx", ApiV1DocxAidetect400ErrorSaplingAidetectDocx>
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
-      | Declared<"apiV1FileExtract413Error12", ApiV1FileExtract413Error1>
+      | Declared<"apiV1DocxAidetect413ErrorSaplingAidetectDocx", ApiV1DocxAidetect413ErrorSaplingAidetectDocx>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -682,16 +693,16 @@ export namespace Detection {
     static readonly errors: ErrorDecoders<SaplingAidetectDocxError> = [
       {
         on: 400,
-        kind: "apiV1FileExtract413Error1",
-        decode: { kind: "json", schema: apiV1FileExtract413Error1Schema },
+        kind: "apiV1DocxAidetect400ErrorSaplingAidetectDocx",
+        decode: { kind: "json", schema: apiV1DocxAidetect400ErrorSaplingAidetectDocxSchema },
       },
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
       {
         on: 413,
-        kind: "apiV1FileExtract413Error12",
-        decode: { kind: "json", schema: apiV1FileExtract413Error1Schema },
+        kind: "apiV1DocxAidetect413ErrorSaplingAidetectDocx",
+        decode: { kind: "json", schema: apiV1DocxAidetect413ErrorSaplingAidetectDocxSchema },
       },
       { on: 429, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
@@ -729,11 +740,11 @@ export namespace Detection {
 
   export class SaplingAidetectFileError extends ApiError {
     declare readonly payload:
-      | Declared<"apiV1FileExtract413Error1", ApiV1FileExtract413Error1>
+      | Declared<"apiV1FileAidetect400ErrorSaplingAidetectFile", ApiV1FileAidetect400ErrorSaplingAidetectFile>
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
-      | Declared<"apiV1FileExtract413Error12", ApiV1FileExtract413Error1>
+      | Declared<"apiV1FileAidetect413ErrorSaplingAidetectFile", ApiV1FileAidetect413ErrorSaplingAidetectFile>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -741,16 +752,16 @@ export namespace Detection {
     static readonly errors: ErrorDecoders<SaplingAidetectFileError> = [
       {
         on: 400,
-        kind: "apiV1FileExtract413Error1",
-        decode: { kind: "json", schema: apiV1FileExtract413Error1Schema },
+        kind: "apiV1FileAidetect400ErrorSaplingAidetectFile",
+        decode: { kind: "json", schema: apiV1FileAidetect400ErrorSaplingAidetectFileSchema },
       },
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
       {
         on: 413,
-        kind: "apiV1FileExtract413Error12",
-        decode: { kind: "json", schema: apiV1FileExtract413Error1Schema },
+        kind: "apiV1FileAidetect413ErrorSaplingAidetectFile",
+        decode: { kind: "json", schema: apiV1FileAidetect413ErrorSaplingAidetectFileSchema },
       },
       { on: 429, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
@@ -786,11 +797,11 @@ export namespace Detection {
 
   export class SaplingAidetectPdfError extends ApiError {
     declare readonly payload:
-      | Declared<"apiV1FileExtract413Error1", ApiV1FileExtract413Error1>
+      | Declared<"apiV1PdfAidetect400ErrorSaplingAidetectPdf", ApiV1PdfAidetect400ErrorSaplingAidetectPdf>
       | Declared<"error", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error2", Error>
-      | Declared<"apiV1FileExtract413Error12", ApiV1FileExtract413Error1>
+      | Declared<"apiV1PdfAidetect413ErrorSaplingAidetectPdf", ApiV1PdfAidetect413ErrorSaplingAidetectPdf>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -798,16 +809,16 @@ export namespace Detection {
     static readonly errors: ErrorDecoders<SaplingAidetectPdfError> = [
       {
         on: 400,
-        kind: "apiV1FileExtract413Error1",
-        decode: { kind: "json", schema: apiV1FileExtract413Error1Schema },
+        kind: "apiV1PdfAidetect400ErrorSaplingAidetectPdf",
+        decode: { kind: "json", schema: apiV1PdfAidetect400ErrorSaplingAidetectPdfSchema },
       },
       { on: 401, kind: "error", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error2", decode: { kind: "json", schema: errorSchema } },
       {
         on: 413,
-        kind: "apiV1FileExtract413Error12",
-        decode: { kind: "json", schema: apiV1FileExtract413Error1Schema },
+        kind: "apiV1PdfAidetect413ErrorSaplingAidetectPdf",
+        decode: { kind: "json", schema: apiV1PdfAidetect413ErrorSaplingAidetectPdfSchema },
       },
       { on: 429, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
@@ -815,15 +826,15 @@ export namespace Detection {
   }
 
   export type SaplingDetectLanguageRequest = {
-    body: ApiV1LangdetectRequestSaplingDetectLanguage;
+    body: ApiV1LangdetectRequestSaplingDetectLanguageOneOf;
   };
 
   export class SaplingDetectLanguageError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -831,8 +842,8 @@ export namespace Detection {
     static readonly errors: ErrorDecoders<SaplingDetectLanguageError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
@@ -846,9 +857,9 @@ export namespace Detection {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
@@ -857,9 +868,9 @@ export namespace Detection {
     static readonly errors: ErrorDecoders<SaplingDetectPiiError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },
@@ -867,16 +878,16 @@ export namespace Detection {
   }
 
   export type SaplingNerRequest = {
-    body: ApiV1NerRequestSaplingNer;
+    body: ApiV1NerRequestSaplingNerOneOf;
   };
 
   export class SaplingNerError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Declared<"error5", Error>
@@ -885,9 +896,9 @@ export namespace Detection {
     static readonly errors: ErrorDecoders<SaplingNerError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 502, kind: "error4", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error5", decode: { kind: "json", schema: errorSchema } },
@@ -895,40 +906,40 @@ export namespace Detection {
   }
 
   export type SaplingProfanityRequest = {
-    body: ApiV1SentimentRequest;
+    body: ApiV1ProfanityRequest;
   };
 
   export class SaplingProfanityError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
       | Declared<"error3", Error>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error4", Error>
       | Undeclared;
 
     static readonly errors: ErrorDecoders<SaplingProfanityError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
       { on: 403, kind: "error3", decode: { kind: "json", schema: errorSchema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];
   }
 
   export type SaplingSafetyRequest = {
-    body: ApiV1SafetyRequestSaplingSafety;
+    body: ApiV1SafetyRequestSaplingSafetyOneOf;
   };
 
   export class SaplingSafetyError extends ApiError {
     declare readonly payload:
       | Declared<"error", Error>
       | Declared<"error2", Error>
-      | Declared<"paymentRequired1", PaymentRequired1>
-      | Declared<"payloadTooLarge1", PayloadTooLarge1>
-      | Declared<"rateLimited1", RateLimited1>
+      | Declared<"paymentRequiredModel", PaymentRequiredModel>
+      | Declared<"payloadTooLargeModel", PayloadTooLargeModel>
+      | Declared<"rateLimitedModel", RateLimitedModel>
       | Declared<"error3", Error>
       | Declared<"error4", Error>
       | Undeclared;
@@ -936,9 +947,9 @@ export namespace Detection {
     static readonly errors: ErrorDecoders<SaplingSafetyError> = [
       { on: 400, kind: "error", decode: { kind: "json", schema: errorSchema } },
       { on: 401, kind: "error2", decode: { kind: "json", schema: errorSchema } },
-      { on: 402, kind: "paymentRequired1", decode: { kind: "json", schema: paymentRequired1Schema } },
-      { on: 413, kind: "payloadTooLarge1", decode: { kind: "json", schema: payloadTooLarge1Schema } },
-      { on: 429, kind: "rateLimited1", decode: { kind: "json", schema: rateLimited1Schema } },
+      { on: 402, kind: "paymentRequiredModel", decode: { kind: "json", schema: paymentRequiredModelSchema } },
+      { on: 413, kind: "payloadTooLargeModel", decode: { kind: "json", schema: payloadTooLargeModelSchema } },
+      { on: 429, kind: "rateLimitedModel", decode: { kind: "json", schema: rateLimitedModelSchema } },
       { on: 500, kind: "error3", decode: { kind: "json", schema: errorSchema } },
       { on: 503, kind: "error4", decode: { kind: "json", schema: errorSchema } },
     ];

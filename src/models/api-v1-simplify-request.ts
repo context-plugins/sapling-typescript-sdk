@@ -16,6 +16,10 @@ export type ApiV1SimplifyRequest = {
   lang?: string;
   /** Terms the rewrite must keep exactly as written (product names, defined legal terms). */
   preserveTerms?: string[];
+  /**
+   * Target audience: "plain" (plain-language style for a general audience, the default),
+   * "elementary" (~US grade 3-5), "middle_school" (~grade 6-8) or "high_school" (~grade 9-10).
+   */
   readingLevel?: ReadingLevel;
   /**
    * When true, a successful JSON-object response additionally carries "usage": {"characters": <n>}
